@@ -430,7 +430,8 @@
       "to": "Hasta",
       "button": "Descargar CSV",
       "hint": "Solo se exportan tus propios datos.",
-      "invalidRange": "La fecha de inicio debe ser anterior a la de fin."
+      "invalidRange": "La fecha de inicio debe ser anterior a la de fin.",
+      "locked": "Confirma primero tu correo para descargar tus datos."
     },
     "danger": {
       "description": "Elimina de forma permanente tu cuenta con todas las categorías, operaciones y límites. No se puede deshacer.",
@@ -463,7 +464,8 @@
       "passwordChars": "La contraseña contiene caracteres no permitidos",
       "invalidCode": "El código es incorrecto o ya se usó",
       "alreadyEnabled": "El inicio de sesión en dos pasos ya está activado",
-      "notStarted": "Empieza la configuración de nuevo"
+      "notStarted": "Empieza la configuración de nuevo",
+      "emailNotVerified": "Confirma primero tu dirección de correo"
     },
     "profileCard": {
       "title": "Tarjeta de perfil",
@@ -1024,5 +1026,79 @@
     "salaryReport": "Informe de salario (PDF)",
     "go": "Ir a",
     "categories": "Categorías"
+  },
+  "recovery": {
+    "forgot": {
+      "title": "¿Olvidaste tu contraseña?",
+      "subtitle": "Introduce tu correo y te enviaremos un enlace para establecer una nueva.",
+      "email": "Correo electrónico",
+      "submit": "Enviar el enlace",
+      "sentTitle": "Revisa tu correo",
+      "sentBody": "Si existe una cuenta para esta dirección, hemos enviado un enlace para restablecer la contraseña. Funciona durante 1 hora. Mira también en Spam.",
+      "back": "Volver a iniciar sesión",
+      "link": "¿Olvidaste tu contraseña?"
+    },
+    "reset": {
+      "title": "Nueva contraseña",
+      "subtitle": "Elige una nueva contraseña para tu cuenta.",
+      "newPassword": "Nueva contraseña",
+      "confirm": "Repite la nueva contraseña",
+      "submit": "Guardar la nueva contraseña",
+      "mismatch": "Las contraseñas no coinciden",
+      "successTitle": "Contraseña cambiada",
+      "successBody": "Tu contraseña se cambió y se cerró la sesión en tus otros dispositivos. Inicia sesión con la nueva contraseña.",
+      "toLogin": "Ir a iniciar sesión",
+      "invalidTitle": "Este enlace no funciona",
+      "invalidBody": "El enlace es incorrecto, ha caducado o ya se usó. Solicita uno nuevo.",
+      "requestNew": "Obtener un enlace nuevo"
+    },
+    "verify": {
+      "title": "Confirma tu correo",
+      "subtitle": "Pulsa el botón para confirmar que esta dirección es tuya.",
+      "confirm": "Confirmar correo",
+      "successTitle": "Correo confirmado",
+      "successBody": "Gracias. Ya están disponibles la exportación y el inicio de sesión en dos pasos.",
+      "toApp": "Ir a la app",
+      "invalidTitle": "Este enlace no funciona",
+      "invalidBody": "El enlace es incorrecto, ha caducado o ya se usó. Puedes enviar uno nuevo desde la app."
+    },
+    "banner": {
+      "text": "Confirma tu correo {email}: hasta entonces la exportación de datos y el inicio de sesión en dos pasos están bloqueados.",
+      "resend": "Enviar el correo de nuevo",
+      "sent": "Correo enviado. Mira en la bandeja de entrada y en Spam.",
+      "sentShort": "Enviado"
+    },
+    "errors": {
+      "email": "Introduce un correo electrónico válido",
+      "tooManyAttempts": "Demasiados intentos. Inténtalo más tarde",
+      "invalidLink": "El enlace es incorrecto, ha caducado o ya se usó",
+      "mailOff": "El correo no está configurado en este servidor",
+      "mailFailed": "No se pudo enviar el correo. Inténtalo más tarde",
+      "generic": "Algo salió mal. Inténtalo de nuevo"
+    }
+  },
+  "email": {
+    "verify": {
+      "subject": "Confirma tu correo para Kapio",
+      "heading": "Confirma tu dirección de correo",
+      "body": "Pulsa el botón de abajo para confirmar que esta dirección te pertenece.",
+      "button": "Confirmar correo",
+      "expires": "Este enlace funciona durante 24 horas.",
+      "ignore": "Si no creaste una cuenta de Kapio, ignora este correo."
+    },
+    "reset": {
+      "subject": "Restablece tu contraseña de Kapio",
+      "heading": "Restablece tu contraseña",
+      "body": "Alguien pidió restablecer la contraseña de tu cuenta de Kapio. Pulsa el botón para elegir una nueva.",
+      "button": "Restablecer contraseña",
+      "expires": "Este enlace funciona durante 1 hora y solo una vez.",
+      "ignore": "Si no lo pediste, ignora este correo. Tu contraseña no cambia."
+    },
+    "changed": {
+      "subject": "Se cambió tu contraseña de Kapio",
+      "heading": "Se cambió tu contraseña",
+      "body": "La contraseña de tu cuenta de Kapio se acaba de cambiar y se cerró la sesión en los demás dispositivos. Si fuiste tú, no tienes que hacer nada. Si no, restablece tu contraseña ahora y activa el inicio de sesión en dos pasos."
+    },
+    "footer": "Kapio · finanzas personales"
   }
 }

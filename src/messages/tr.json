@@ -430,7 +430,8 @@
       "to": "Bitiş",
       "button": "CSV indir",
       "hint": "Yalnızca kendi verileriniz dışa aktarılır.",
-      "invalidRange": "Başlangıç tarihi bitiş tarihinden önce olmalıdır."
+      "invalidRange": "Başlangıç tarihi bitiş tarihinden önce olmalıdır.",
+      "locked": "Verilerinizi indirmek için önce e-postanızı doğrulayın."
     },
     "danger": {
       "description": "Hesabınızı tüm kategoriler, işlemler ve limitlerle birlikte kalıcı olarak siler. Bu işlem geri alınamaz.",
@@ -463,7 +464,8 @@
       "passwordChars": "Parola izin verilmeyen karakterler içeriyor",
       "invalidCode": "Kod yanlış veya daha önce kullanılmış",
       "alreadyEnabled": "İki adımlı giriş zaten açık",
-      "notStarted": "Kurulumu yeniden başlatın"
+      "notStarted": "Kurulumu yeniden başlatın",
+      "emailNotVerified": "Önce e-posta adresinizi doğrulayın"
     },
     "profileCard": {
       "title": "Profil kartı",
@@ -1024,5 +1026,79 @@
     "salaryReport": "Maaş raporu (PDF)",
     "go": "Git",
     "categories": "Kategoriler"
+  },
+  "recovery": {
+    "forgot": {
+      "title": "Şifrenizi mi unuttunuz?",
+      "subtitle": "E-postanızı girin, yeni bir şifre belirlemeniz için bir bağlantı gönderelim.",
+      "email": "E-posta",
+      "submit": "Bağlantıyı gönder",
+      "sentTitle": "E-postanızı kontrol edin",
+      "sentBody": "Bu adres için bir hesap varsa şifre sıfırlama bağlantısı gönderdik. Bağlantı 1 saat geçerlidir. Spam klasörüne de bakın.",
+      "back": "Girişe dön",
+      "link": "Şifrenizi mi unuttunuz?"
+    },
+    "reset": {
+      "title": "Yeni şifre",
+      "subtitle": "Hesabınız için yeni bir şifre seçin.",
+      "newPassword": "Yeni şifre",
+      "confirm": "Yeni şifreyi tekrarlayın",
+      "submit": "Yeni şifreyi kaydet",
+      "mismatch": "Şifreler eşleşmiyor",
+      "successTitle": "Şifre değiştirildi",
+      "successBody": "Şifreniz değiştirildi ve diğer cihazlarınızdan çıkış yapıldı. Yeni şifrenizle giriş yapın.",
+      "toLogin": "Girişe git",
+      "invalidTitle": "Bu bağlantı çalışmıyor",
+      "invalidBody": "Bağlantı yanlış, süresi dolmuş veya daha önce kullanılmış. Yeni bir tane isteyin.",
+      "requestNew": "Yeni bağlantı al"
+    },
+    "verify": {
+      "title": "E-postanızı doğrulayın",
+      "subtitle": "Bu adresin size ait olduğunu doğrulamak için düğmeye basın.",
+      "confirm": "E-postayı doğrula",
+      "successTitle": "E-posta doğrulandı",
+      "successBody": "Teşekkürler. Dışa aktarma ve iki adımlı giriş artık kullanılabilir.",
+      "toApp": "Uygulamaya git",
+      "invalidTitle": "Bu bağlantı çalışmıyor",
+      "invalidBody": "Bağlantı yanlış, süresi dolmuş veya daha önce kullanılmış. Uygulamadan yeni bir tane gönderebilirsiniz."
+    },
+    "banner": {
+      "text": "{email} e-postanızı doğrulayın: o zamana kadar veri dışa aktarma ve iki adımlı giriş kilitlidir.",
+      "resend": "E-postayı yeniden gönder",
+      "sent": "E-posta gönderildi. Gelen kutunuza ve Spam klasörüne bakın.",
+      "sentShort": "Gönderildi"
+    },
+    "errors": {
+      "email": "Geçerli bir e-posta adresi girin",
+      "tooManyAttempts": "Çok fazla deneme. Daha sonra tekrar deneyin",
+      "invalidLink": "Bağlantı yanlış, süresi dolmuş veya daha önce kullanılmış",
+      "mailOff": "Bu sunucuda e-posta ayarlanmamış",
+      "mailFailed": "E-posta gönderilemedi. Daha sonra tekrar deneyin",
+      "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin"
+    }
+  },
+  "email": {
+    "verify": {
+      "subject": "Kapio için e-postanızı doğrulayın",
+      "heading": "E-posta adresinizi doğrulayın",
+      "body": "Bu adresin size ait olduğunu doğrulamak için aşağıdaki düğmeye basın.",
+      "button": "E-postayı doğrula",
+      "expires": "Bu bağlantı 24 saat geçerlidir.",
+      "ignore": "Kapio hesabı oluşturmadıysanız bu e-postayı yok sayın."
+    },
+    "reset": {
+      "subject": "Kapio şifrenizi sıfırlayın",
+      "heading": "Şifrenizi sıfırlayın",
+      "body": "Biri Kapio hesabınızın şifresini sıfırlamak istedi. Yeni bir şifre seçmek için düğmeye basın.",
+      "button": "Şifreyi sıfırla",
+      "expires": "Bu bağlantı 1 saat geçerlidir ve yalnızca bir kez kullanılabilir.",
+      "ignore": "Bunu siz istemediyseniz bu e-postayı yok sayın. Şifreniz değişmez."
+    },
+    "changed": {
+      "subject": "Kapio şifreniz değiştirildi",
+      "heading": "Şifreniz değiştirildi",
+      "body": "Kapio hesabınızın şifresi az önce değiştirildi ve diğer tüm cihazlardan çıkış yapıldı. Bunu siz yaptıysanız bir şey yapmanız gerekmez. Değilse şifrenizi hemen sıfırlayın ve iki adımlı girişi açın."
+    },
+    "footer": "Kapio · kişisel finans"
   }
 }

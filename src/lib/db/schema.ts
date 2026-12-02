@@ -24,6 +24,8 @@ export const users = sqliteTable("users", {
   passwordHash: text("password_hash").notNull(),
   /** Raised when the password changes: every session issued before that stops working. */
   sessionVersion: integer("session_version").notNull().default(0),
+  /** When the owner proved the mailbox is theirs (link from the confirmation or reset email); null = not yet. */
+  emailVerifiedAt: integer("email_verified_at"),
   /** Two-factor sign-in (authenticator app). The secret is stored encrypted; backup codes only as keyed hashes. */
   totpSecret: text("totp_secret"),
   totpEnabled: integer("totp_enabled", { mode: "boolean" }).notNull().default(false),
@@ -319,4 +321,24 @@ export const netWorthSnapshots = sqliteTable(
     createdAt: createdAt(),
   },
   (t) => [uniqueIndex("net_worth_snapshots_user_date").on(t.userId, t.date)],
+);
+
+/**
+ * One-time links sent by email (confirm the address, reset the password). Only a hash of the token is kept, so a copy
+ * of the database can not be used to reset anybody's password.
+ */
+export const emailTokens = sqliteTable(
+  "email_tokens",
+  {
+    id: id(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    purpose: text("purpose", { enum: ["verify", "reset"] }).notNull(),
+    tokenHash: text("token_hash").notNull(),
+    expiresAt: integer("expires_at").notNull(),
+    usedAt: integer("used_at"),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("email_tokens_hash").on(t.tokenHash), index("email_tokens_user").on(t.userId, t.purpose)],
 );

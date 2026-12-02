@@ -430,7 +430,8 @@
       "to": "Bis",
       "button": "CSV herunterladen",
       "hint": "Es werden nur Ihre eigenen Daten exportiert.",
-      "invalidRange": "Das Startdatum muss vor dem Enddatum liegen."
+      "invalidRange": "Das Startdatum muss vor dem Enddatum liegen.",
+      "locked": "Bestätige zuerst deine E-Mail, um deine Daten herunterzuladen."
     },
     "danger": {
       "description": "Löscht Ihr Konto mit allen Kategorien, Transaktionen und Limits endgültig. Das kann nicht rückgängig gemacht werden.",
@@ -463,7 +464,8 @@
       "passwordChars": "Das Passwort enthält nicht erlaubte Zeichen",
       "invalidCode": "Der Code ist falsch oder wurde schon benutzt",
       "alreadyEnabled": "Die Zwei-Faktor-Anmeldung ist bereits aktiv",
-      "notStarted": "Starte die Einrichtung neu"
+      "notStarted": "Starte die Einrichtung neu",
+      "emailNotVerified": "Bestätige zuerst deine E-Mail-Adresse"
     },
     "profileCard": {
       "title": "Profilkarte",
@@ -1024,5 +1026,79 @@
     "salaryReport": "Gehaltsbericht (PDF)",
     "go": "Gehe zu",
     "categories": "Kategorien"
+  },
+  "recovery": {
+    "forgot": {
+      "title": "Passwort vergessen?",
+      "subtitle": "Gib deine E-Mail-Adresse ein, und wir senden dir einen Link, um ein neues Passwort festzulegen.",
+      "email": "E-Mail",
+      "submit": "Link senden",
+      "sentTitle": "Prüfe dein Postfach",
+      "sentBody": "Falls es für diese Adresse ein Konto gibt, haben wir einen Link zum Zurücksetzen des Passworts gesendet. Er gilt 1 Stunde. Schau auch im Spam-Ordner nach.",
+      "back": "Zurück zur Anmeldung",
+      "link": "Passwort vergessen?"
+    },
+    "reset": {
+      "title": "Neues Passwort",
+      "subtitle": "Wähle ein neues Passwort für dein Konto.",
+      "newPassword": "Neues Passwort",
+      "confirm": "Neues Passwort wiederholen",
+      "submit": "Neues Passwort speichern",
+      "mismatch": "Die Passwörter stimmen nicht überein",
+      "successTitle": "Passwort geändert",
+      "successBody": "Dein Passwort wurde geändert und deine anderen Geräte wurden abgemeldet. Melde dich mit dem neuen Passwort an.",
+      "toLogin": "Zur Anmeldung",
+      "invalidTitle": "Dieser Link funktioniert nicht",
+      "invalidBody": "Der Link ist falsch, abgelaufen oder bereits benutzt. Fordere einen neuen an.",
+      "requestNew": "Neuen Link anfordern"
+    },
+    "verify": {
+      "title": "E-Mail bestätigen",
+      "subtitle": "Drücke den Button, um zu bestätigen, dass diese Adresse dir gehört.",
+      "confirm": "E-Mail bestätigen",
+      "successTitle": "E-Mail bestätigt",
+      "successBody": "Danke. Export und Zwei-Faktor-Anmeldung sind jetzt verfügbar.",
+      "toApp": "Zur App",
+      "invalidTitle": "Dieser Link funktioniert nicht",
+      "invalidBody": "Der Link ist falsch, abgelaufen oder bereits benutzt. In der App kannst du einen neuen senden."
+    },
+    "banner": {
+      "text": "Bestätige deine E-Mail {email}: Bis dahin sind der Datenexport und die Zwei-Faktor-Anmeldung gesperrt.",
+      "resend": "E-Mail erneut senden",
+      "sent": "E-Mail gesendet. Schau im Posteingang und im Spam-Ordner nach.",
+      "sentShort": "Gesendet"
+    },
+    "errors": {
+      "email": "Gib eine gültige E-Mail-Adresse ein",
+      "tooManyAttempts": "Zu viele Versuche. Versuche es später erneut",
+      "invalidLink": "Der Link ist falsch, abgelaufen oder bereits benutzt",
+      "mailOff": "E-Mail ist auf diesem Server nicht eingerichtet",
+      "mailFailed": "Die E-Mail konnte nicht gesendet werden. Versuche es später erneut",
+      "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut"
+    }
+  },
+  "email": {
+    "verify": {
+      "subject": "Bestätige deine E-Mail für Kapio",
+      "heading": "Bestätige deine E-Mail-Adresse",
+      "body": "Drücke den Button unten, um zu bestätigen, dass diese Adresse dir gehört.",
+      "button": "E-Mail bestätigen",
+      "expires": "Dieser Link gilt 24 Stunden.",
+      "ignore": "Wenn du kein Kapio-Konto erstellt hast, ignoriere diese E-Mail einfach."
+    },
+    "reset": {
+      "subject": "Kapio-Passwort zurücksetzen",
+      "heading": "Passwort zurücksetzen",
+      "body": "Jemand hat darum gebeten, das Passwort deines Kapio-Kontos zurückzusetzen. Drücke den Button, um ein neues zu wählen.",
+      "button": "Passwort zurücksetzen",
+      "expires": "Dieser Link gilt 1 Stunde und nur einmal.",
+      "ignore": "Wenn du das nicht angefordert hast, ignoriere diese E-Mail. Dein Passwort bleibt unverändert."
+    },
+    "changed": {
+      "subject": "Dein Kapio-Passwort wurde geändert",
+      "heading": "Dein Passwort wurde geändert",
+      "body": "Das Passwort deines Kapio-Kontos wurde gerade geändert und alle anderen Geräte wurden abgemeldet. Wenn du das warst, musst du nichts tun. Wenn nicht, setze dein Passwort sofort zurück und aktiviere die Zwei-Faktor-Anmeldung."
+    },
+    "footer": "Kapio · persönliche Finanzen"
   }
 }

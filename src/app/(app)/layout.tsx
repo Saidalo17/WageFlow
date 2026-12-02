@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { DisplayNotice } from "@/components/nav/display-currency";
 import { SessionGuard } from "@/components/auth/session-guard";
 import { Sidebar } from "@/components/nav/sidebar";
+import { VerifyBanner } from "@/components/nav/verify-banner";
 import { TopNav } from "@/components/nav/top-nav";
 import { PayReminders } from "@/components/salary/pay-reminders";
 import { TransactionModalProvider } from "@/components/transactions/transaction-modal-provider";
@@ -9,6 +10,8 @@ import { getUserCategories } from "@/lib/data";
 import { getDisplay } from "@/lib/display-currency";
 import { listAccountOptions } from "@/lib/services/accounts";
 import { listSchedules } from "@/lib/services/schedules";
+import { canSendMail } from "@/lib/mail";
+import { isEmailVerified } from "@/lib/services/recovery";
 import { getCurrentUser, requireUser } from "@/lib/session";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -24,6 +27,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     listAccountOptions(id),
   ]);
   const display = await getDisplay(user.currency);
+  // Asked to confirm the address only where email can actually be sent
+  const needsVerify = canSendMail() && !(await isEmailVerified(id));
   return (
     <TransactionModalProvider categories={categories} accounts={accounts} currency={display.currency}>
       {/* First Tab stop: lets keyboard users jump over the menu. Visible only while focused. */}
@@ -48,6 +53,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             displayCurrency={display.currency}
             categories={categories.map((c) => ({ id: c.id, name: c.name, systemKey: c.systemKey, type: c.type, isArchived: c.isArchived }))}
           />
+          {needsVerify && <VerifyBanner email={user.email} />}
           <DisplayNotice currency={display.currency} main={user.currency} failed={display.failed} />
           <PayReminders schedules={schedules} />
           <main

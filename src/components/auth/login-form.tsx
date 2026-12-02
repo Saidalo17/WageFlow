@@ -18,6 +18,7 @@ import { PasswordInput } from "./password-input";
 
 export function LoginForm() {
   const t = useTranslations("auth");
+  const tRec = useTranslations("recovery");
   const router = useRouter();
   const hydrated = useHydrated();
   const [formError, setFormError] = useState<string | null>(null);
@@ -73,6 +74,12 @@ export function LoginForm() {
           {...register("password")}
         />
       </Field>
+
+      <p className="-mt-2 text-end text-sm">
+        <Link href="/forgot-password" className="font-semibold text-link hover:underline">
+          {tRec("forgot.link")}
+        </Link>
+      </p>
 
       {needCode && (
         <Field id="code" label={t("fields.code")} hint={t("fields.codeHint")} error={undefined}>

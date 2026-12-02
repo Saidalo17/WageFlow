@@ -3,6 +3,9 @@
 import bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
 import { cookies, headers } from "next/headers";
+import { after } from "next/server";
+import { sendVerificationEmail } from "@/lib/email";
+import { canSendMail } from "@/lib/mail";
 import { isRateLimited, recordFailure, type Limit } from "@/lib/rate-limit";
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -115,6 +118,16 @@ export async function registerUser(input: unknown): Promise<AuthResult> {
     }
     console.error("registerUser failed", e instanceof Error ? e.message : e);
     return { ok: false, error: "generic" };
+  }
+
+  if (canSendMail()) {
+    after(async () => {
+      try {
+        await sendVerificationEmail({ id: userId, email, locale });
+      } catch (e) {
+        console.error("verification email failed", e instanceof Error ? e.message : e);
+      }
+    });
   }
 
   return doSignIn(email, password);

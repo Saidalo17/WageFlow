@@ -7,6 +7,7 @@ import { PasswordForm } from "@/components/settings/password-form";
 import { TwoFactor } from "@/components/settings/two-factor";
 import { ProfileCard } from "@/components/settings/profile-card";
 import { ProfileForm } from "@/components/settings/profile-form";
+import { emailGateOpen } from "@/lib/services/recovery";
 import { backupCodesLeft, isTwoFactorEnabled } from "@/lib/services/two-factor";
 import { getCurrentUser } from "@/lib/session";
 import { isLocale } from "@/i18n/config";
@@ -19,7 +20,7 @@ export async function generateMetadata() {
 export default async function SettingsPage() {
   const user = await getCurrentUser();
   const t = await getTranslations("settings");
-  const [twoFactorOn, backupLeft] = await Promise.all([isTwoFactorEnabled(user.id), backupCodesLeft(user.id)]);
+  const [twoFactorOn, backupLeft, gateOpen] = await Promise.all([isTwoFactorEnabled(user.id), backupCodesLeft(user.id), emailGateOpen(user.id)]);
 
   return (
     <div className="space-y-6">
@@ -62,7 +63,7 @@ export default async function SettingsPage() {
       </Card>
 
       <Card title={t("sections.data")} index={4}>
-        <ExportSection />
+        <ExportSection locked={!gateOpen} />
       </Card>
 
       <Card title={t("sections.danger")} className="border-expense/40" index={5}>

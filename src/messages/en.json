@@ -430,7 +430,8 @@
       "to": "To",
       "button": "Download CSV",
       "hint": "Only your own data is exported.",
-      "invalidRange": "The start date must be before the end date."
+      "invalidRange": "The start date must be before the end date.",
+      "locked": "Confirm your email first to download your data."
     },
     "danger": {
       "description": "Permanently deletes your account with all categories, transactions and limits. This cannot be undone.",
@@ -463,7 +464,8 @@
       "passwordChars": "The password contains characters that are not allowed",
       "invalidCode": "The code is wrong or already used",
       "alreadyEnabled": "Two-factor sign-in is already on",
-      "notStarted": "Start the setup again"
+      "notStarted": "Start the setup again",
+      "emailNotVerified": "Confirm your email address first"
     },
     "profileCard": {
       "title": "Profile card",
@@ -1024,5 +1026,79 @@
     "salaryReport": "Salary report (PDF)",
     "go": "Go to",
     "categories": "Categories"
+  },
+  "recovery": {
+    "forgot": {
+      "title": "Forgot your password?",
+      "subtitle": "Enter your email and we will send you a link to set a new one.",
+      "email": "Email",
+      "submit": "Send the link",
+      "sentTitle": "Check your email",
+      "sentBody": "If an account exists for this address, we sent a link to reset the password. It works for 1 hour. Look in Spam too.",
+      "back": "Back to sign in",
+      "link": "Forgot password?"
+    },
+    "reset": {
+      "title": "New password",
+      "subtitle": "Choose a new password for your account.",
+      "newPassword": "New password",
+      "confirm": "Repeat new password",
+      "submit": "Save new password",
+      "mismatch": "The passwords do not match",
+      "successTitle": "Password changed",
+      "successBody": "Your password was changed and your other devices were signed out. Sign in with the new password.",
+      "toLogin": "Go to sign in",
+      "invalidTitle": "This link does not work",
+      "invalidBody": "The link is wrong, expired or already used. Ask for a new one.",
+      "requestNew": "Get a new link"
+    },
+    "verify": {
+      "title": "Confirm your email",
+      "subtitle": "Press the button to confirm that this address is yours.",
+      "confirm": "Confirm email",
+      "successTitle": "Email confirmed",
+      "successBody": "Thank you. Export and two-factor sign-in are now available.",
+      "toApp": "Go to the app",
+      "invalidTitle": "This link does not work",
+      "invalidBody": "The link is wrong, expired or already used. You can send a new one from the app."
+    },
+    "banner": {
+      "text": "Confirm your email {email}: until then, data export and two-factor sign-in are locked.",
+      "resend": "Send the email again",
+      "sent": "Email sent. Look in your inbox and in Spam.",
+      "sentShort": "Sent"
+    },
+    "errors": {
+      "email": "Enter a valid email address",
+      "tooManyAttempts": "Too many attempts. Try again later",
+      "invalidLink": "The link is wrong, expired or already used",
+      "mailOff": "Email is not set up on this server",
+      "mailFailed": "The email could not be sent. Try again later",
+      "generic": "Something went wrong. Please try again"
+    }
+  },
+  "email": {
+    "verify": {
+      "subject": "Confirm your email for Kapio",
+      "heading": "Confirm your email address",
+      "body": "Press the button below to confirm that this address belongs to you.",
+      "button": "Confirm email",
+      "expires": "This link works for 24 hours.",
+      "ignore": "If you did not create a Kapio account, just ignore this email."
+    },
+    "reset": {
+      "subject": "Reset your Kapio password",
+      "heading": "Reset your password",
+      "body": "Someone asked to reset the password of your Kapio account. Press the button to choose a new one.",
+      "button": "Reset password",
+      "expires": "This link works for 1 hour and only once.",
+      "ignore": "If you did not ask for this, ignore this email. Your password stays the same."
+    },
+    "changed": {
+      "subject": "Your Kapio password was changed",
+      "heading": "Your password was changed",
+      "body": "The password of your Kapio account was just changed and all other devices were signed out. If this was you, there is nothing to do. If not, reset your password now and turn on two-factor sign-in."
+    },
+    "footer": "Kapio · personal finance"
   }
 }

@@ -8,11 +8,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 /** Downloads the user's own transactions as a CSV file, optionally for a date range. */
-export function ExportSection() {
+export function ExportSection({ locked = false }: { locked?: boolean }) {
   const t = useTranslations("settings.export");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
-  const invalid = !!from && !!to && from > to;
+  const invalid = (!!from && !!to && from > to) || locked;
 
   const params = new URLSearchParams();
   if (from) params.set("from", from);
@@ -45,7 +45,7 @@ export function ExportSection() {
           {t("button")}
         </a>
       </div>
-      <p className="text-sm text-muted-foreground">{invalid ? t("invalidRange") : t("hint")}</p>
+      <p className="text-sm text-muted-foreground">{locked ? t("locked") : invalid ? t("invalidRange") : t("hint")}</p>
     </div>
   );
 }

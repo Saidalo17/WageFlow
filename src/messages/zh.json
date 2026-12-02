@@ -430,7 +430,8 @@
       "to": "到",
       "button": "下载 CSV",
       "hint": "仅导出您自己的数据。",
-      "invalidRange": "开始日期必须早于结束日期。"
+      "invalidRange": "开始日期必须早于结束日期。",
+      "locked": "请先确认你的邮箱,再下载你的数据。"
     },
     "danger": {
       "description": "将永久删除您的账户及其所有分类、交易和限额，且无法撤销。",
@@ -463,7 +464,8 @@
       "passwordChars": "密码包含不允许的字符",
       "invalidCode": "验证码错误或已被使用",
       "alreadyEnabled": "两步验证已开启",
-      "notStarted": "请重新开始设置"
+      "notStarted": "请重新开始设置",
+      "emailNotVerified": "请先确认你的邮箱地址"
     },
     "profileCard": {
       "title": "个人资料卡",
@@ -1024,5 +1026,79 @@
     "salaryReport": "薪资报告（PDF）",
     "go": "前往",
     "categories": "类别"
+  },
+  "recovery": {
+    "forgot": {
+      "title": "忘记密码?",
+      "subtitle": "输入你的邮箱,我们会发送一个设置新密码的链接。",
+      "email": "邮箱",
+      "submit": "发送链接",
+      "sentTitle": "请查收邮件",
+      "sentBody": "如果该地址存在账户,我们已发送重置密码的链接。链接 1 小时内有效。请同时查看垃圾邮件。",
+      "back": "返回登录",
+      "link": "忘记密码?"
+    },
+    "reset": {
+      "title": "新密码",
+      "subtitle": "为你的账户选择一个新密码。",
+      "newPassword": "新密码",
+      "confirm": "再次输入新密码",
+      "submit": "保存新密码",
+      "mismatch": "两次输入的密码不一致",
+      "successTitle": "密码已更改",
+      "successBody": "你的密码已更改,其他设备已退出登录。请使用新密码登录。",
+      "toLogin": "前往登录",
+      "invalidTitle": "此链接无效",
+      "invalidBody": "链接有误、已过期或已被使用。请重新申请。",
+      "requestNew": "获取新链接"
+    },
+    "verify": {
+      "title": "确认你的邮箱",
+      "subtitle": "点击按钮确认此地址属于你。",
+      "confirm": "确认邮箱",
+      "successTitle": "邮箱已确认",
+      "successBody": "谢谢。现在可以使用导出和两步验证了。",
+      "toApp": "前往应用",
+      "invalidTitle": "此链接无效",
+      "invalidBody": "链接有误、已过期或已被使用。你可以在应用中重新发送。"
+    },
+    "banner": {
+      "text": "请确认你的邮箱 {email}:在此之前,数据导出和两步验证处于锁定状态。",
+      "resend": "重新发送邮件",
+      "sent": "邮件已发送。请查看收件箱和垃圾邮件。",
+      "sentShort": "已发送"
+    },
+    "errors": {
+      "email": "请输入有效的邮箱地址",
+      "tooManyAttempts": "尝试次数过多。请稍后再试",
+      "invalidLink": "链接有误、已过期或已被使用",
+      "mailOff": "此服务器未设置邮件功能",
+      "mailFailed": "邮件发送失败。请稍后再试",
+      "generic": "出了点问题。请重试"
+    }
+  },
+  "email": {
+    "verify": {
+      "subject": "请确认你的 Kapio 邮箱",
+      "heading": "确认你的邮箱地址",
+      "body": "点击下方按钮,确认此地址属于你。",
+      "button": "确认邮箱",
+      "expires": "此链接 24 小时内有效。",
+      "ignore": "如果你没有创建 Kapio 账户,请忽略此邮件。"
+    },
+    "reset": {
+      "subject": "重置你的 Kapio 密码",
+      "heading": "重置你的密码",
+      "body": "有人请求重置你的 Kapio 账户密码。点击按钮选择新密码。",
+      "button": "重置密码",
+      "expires": "此链接 1 小时内有效,且只能使用一次。",
+      "ignore": "如果不是你本人操作,请忽略此邮件。你的密码保持不变。"
+    },
+    "changed": {
+      "subject": "你的 Kapio 密码已更改",
+      "heading": "你的密码已更改",
+      "body": "你的 Kapio 账户密码刚刚被更改,其他所有设备已退出登录。如果是你本人操作,无需任何处理。如果不是,请立即重置密码并开启两步验证。"
+    },
+    "footer": "Kapio · 个人理财"
   }
 }

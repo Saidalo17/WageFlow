@@ -7,6 +7,7 @@ import { isLocale } from "@/i18n/config";
 import { fromMinor, minorDigits } from "@/lib/money";
 import { todayISO } from "@/lib/format";
 import { isRealDate } from "@/lib/period";
+import { emailGateOpen } from "@/lib/services/recovery";
 import { exportTransactions } from "@/lib/services/transactions";
 
 /**
@@ -25,6 +26,11 @@ export async function GET(request: Request) {
   const session = await auth();
   if (!session?.user?.id) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  }
+
+  // Exporting everything waits for a confirmed email address (where email can be sent at all)
+  if (!(await emailGateOpen(session.user.id))) {
+    return NextResponse.json({ error: "email not verified" }, { status: 403 });
   }
 
   const params = new URL(request.url).searchParams;

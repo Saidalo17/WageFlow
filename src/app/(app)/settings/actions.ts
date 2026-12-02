@@ -13,6 +13,10 @@ import { switchUserCurrency } from "@/lib/services/currency-switch";
 import { clearFailures, isRateLimited, recordFailure } from "@/lib/rate-limit";
 import { beginSetup, checkSecondFactor, confirmSetup, disableTwoFactor, isTwoFactorEnabled, pendingSecret } from "@/lib/services/two-factor";
 import { groupSecret, otpauthUri } from "@/lib/totp";
+import { emailGateOpen } from "@/lib/services/recovery";
+import { sendPasswordChangedEmail } from "@/lib/email";
+import { canSendMail } from "@/lib/mail";
+import { after } from "next/server";
 import { getCurrentUser } from "@/lib/session";
 import { detectImageType } from "@/lib/avatar";
 import { MAX_AVATAR_BYTES } from "@/lib/profile-meta";
@@ -114,6 +118,7 @@ export async function changePassword(input: unknown): Promise<ActionResult> {
     .set({ passwordHash: await bcrypt.hash(next, 12), sessionVersion: sql`${users.sessionVersion} + 1` })
     .where(eq(users.id, user.id));
   await unstable_update({ user: {} });
+  if (canSendMail()) after(() => sendPasswordChangedEmail({ email: user.email, locale: user.locale }).catch(() => false));
   return { ok: true };
 }
 
@@ -208,6 +213,7 @@ async function setupPayload(email: string, secret: string): Promise<TwoFactorSet
 /** Step 1: a new secret and its QR code. Nothing is switched on until the first code is confirmed. */
 export async function startTwoFactor(): Promise<TwoFactorSetup> {
   const user = await getCurrentUser();
+  if (!(await emailGateOpen(user.id))) return { ok: false, error: "emailNotVerified" };
   const begun = await beginSetup(user.id);
   if (!begun) return { ok: false, error: "alreadyEnabled" };
   return setupPayload(user.email, begun.secret);
@@ -224,6 +230,7 @@ export async function resumeTwoFactor(): Promise<TwoFactorSetup> {
 /** Step 2: the code from the app proves the phone has the secret; two-factor is on and the backup codes come back once. */
 export async function confirmTwoFactor(code: unknown): Promise<{ ok: true; codes: string[] } | { ok: false; error: string }> {
   const user = await getCurrentUser();
+  if (!(await emailGateOpen(user.id))) return { ok: false, error: "emailNotVerified" };
   if (typeof code !== "string" || code.length > 32) return { ok: false, error: "invalidCode" };
   const keys = [`totp:${user.id}`];
   if (await isRateLimited(keys)) return { ok: false, error: "tooManyAttempts" };
