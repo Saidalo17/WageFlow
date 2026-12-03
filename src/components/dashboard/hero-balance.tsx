@@ -60,7 +60,7 @@ export async function HeroBalance({
           </p>
           <p className="mt-2 inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-sm font-semibold backdrop-blur-sm">
             {delta >= 0 ? <ArrowUpRight className="size-4" /> : <ArrowDownRight className="size-4" />}
-            {t("vsPrevious", { change: `${delta >= 0 ? "+" : "−"}${formatMoney(Math.abs(delta), currency, locale)}` })}
+            {t("vsPrevious", { change: `⁦${delta >= 0 ? "+" : "−"}${formatMoney(Math.abs(delta), currency, locale)}⁩` })}
           </p>
         </div>
       </div>

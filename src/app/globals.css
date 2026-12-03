@@ -210,6 +210,14 @@
 .amount {
   font-variant-numeric: tabular-nums;
   unicode-bidi: isolate;
+  direction: ltr;
+}
+/* ...but the block keeps the page's alignment: in a right-to-left page an amount sits at the start (right) unless it is told otherwise */
+[dir="rtl"] .amount:not([class*="text-center"]):not([class*="text-end"]) {
+  text-align: right;
+}
+[dir="rtl"] .amount[class*="text-end"] {
+  text-align: left;
 }
 
 /* Right-to-left languages (Arabic): arrows that point "forward" point the other way, charts keep their own direction */
