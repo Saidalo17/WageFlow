@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
-import { removeReceivedAction, saveReceivedAction } from "@/app/(app)/salary/received/actions";
+import { removeReceivedAction, saveReceivedAction } from "@/app/(app)/salary/received-actions";
 import { Card } from "@/components/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -93,7 +93,8 @@ export function ReceivedView({
                 value={month}
                 className="w-48"
                 onChange={(e) => {
-                  if (e.target.value) router.push(`/salary/received?tm=${e.target.value}`);
+                  // one month for the whole page: the timesheet below follows it
+                  if (e.target.value) router.push(`/salary?tm=${e.target.value}`, { scroll: false });
                 }}
               />
             </div>
@@ -108,7 +109,9 @@ export function ReceivedView({
               <Input id="rc-tax" inputMode="decimal" value={tax} aria-invalid={taxRate === null} onChange={(e) => setTax(e.target.value)} />
             </div>
           </div>
-          <p className="text-sm text-muted-foreground">{t("hint")}</p>
+          <p className="text-sm text-muted-foreground">
+            {t("subtitle")} {t("hint")}
+          </p>
           <div className="flex flex-wrap gap-2">
             <Button type="button" onClick={save} disabled={!result || busy !== null}>
               {busy === "save" ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
@@ -159,14 +162,14 @@ export function ReceivedView({
             <p className="mb-3 text-sm text-muted-foreground">
               {sheet ? t("basisTimesheet") : t("basisWeekdays")} ({currency}){" "}
               {!sheet && (
-                <Link href={`/salary?tm=${month}#timesheet`} className="font-semibold text-link hover:underline">
+                <Link href="#timesheet" className="font-semibold text-link hover:underline">
                   {t("openTimesheet")}
                 </Link>
               )}
             </p>
-            <div className="overflow-x-auto">
+            <div className="max-h-[420px] overflow-auto">
               <table className="w-full text-xs sm:text-sm">
-                <thead>
+                <thead className="sticky top-0 bg-card">
                   <tr className="text-muted-foreground">
                     <th scope="col" className="py-2 pe-2 text-start font-semibold">{t("date")}</th>
                     {sheet && <th scope="col" className="hidden px-2 py-2 text-end font-semibold sm:table-cell">{t("hours")}</th>}

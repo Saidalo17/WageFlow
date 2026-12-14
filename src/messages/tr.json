@@ -594,7 +594,7 @@
     "save": "Hesaplamayı kaydet",
     "historyTitle": "Geçmiş",
     "historyEmpty": "Henüz kayıtlı hesaplama yok",
-    "historyEmptyHint": "Hesaplayıcıyı doldurup kaydedin: her hesaplama burada kalır.",
+    "historyEmptyHint": "Vardiya puantajını doldurup “Maaş geçmişine ekle”ye basın: tüm kayıtlar burada kalır.",
     "grossShort": "Brüt {amount}",
     "deductionsShort": "kesintiler {amount}",
     "bonusHistoryTitle": "Prim ve ikramiyeler",

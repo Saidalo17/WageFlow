@@ -1,16 +1,15 @@
 import { TimesheetCard } from "@/components/salary/timesheet-card";
 import { todayISO } from "@/lib/format";
 import { getTimesheet, lastTimesheetParams } from "@/lib/services/timesheets";
-import { DEFAULT_PARAMS, isMonthKey } from "@/lib/timesheet";
+import { getReceived } from "@/lib/services/received";
+import { computeTimesheet, DEFAULT_PARAMS, isMonthKey, monthDays } from "@/lib/timesheet";
 import { intlLocale } from "@/lib/intl-locale";
-import { ArrowDownRight, ArrowUpRight, HandCoins } from "lucide-react";
-import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Card } from "@/components/card";
 import { PayPlanner } from "@/components/salary/pay-planner";
 import { SalaryAnalytics, type ChartMonths } from "@/components/salary/salary-analytics";
-import { SalaryCalculator } from "@/components/salary/salary-calculator";
+import { ReceivedView } from "@/components/salary/received-view";
 import { SalaryHistory } from "@/components/salary/salary-history";
 import { SalaryReportLinks } from "@/components/salary/salary-report-links";
 import { formatMoney } from "@/lib/money";
@@ -56,6 +55,12 @@ export default async function SalaryPage({ searchParams }: PageProps<"/salary">)
   const asked = first(sp.tm);
   const timesheetMonth = typeof asked === "string" && isMonthKey(asked) ? asked : todayISO().slice(0, 7);
   const timesheet = await loadTimesheet(user.id, timesheetMonth);
+  const sheetResult = timesheet ? computeTimesheet(monthDays(timesheetMonth, timesheet.days), timesheet.params) : null;
+  // What was typed as received this month; nothing if it can not be read, so the page still opens
+  const received = await getReceived(user.id, timesheetMonth).catch((e) => {
+    console.error("getReceived failed", e instanceof Error ? e.message : e);
+    return null;
+  });
   // The latest saved net pay in the main currency: a good first guess for what the next payment will be.
   const suggestedNet = records.find((r) => r.currency === user.currency)?.net ?? null;
 
@@ -76,15 +81,9 @@ export default async function SalaryPage({ searchParams }: PageProps<"/salary">)
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="space-y-1">
-          <h1 className="text-[28px] font-extrabold tracking-tight">{t("title")}</h1>
-          <p className="text-muted-foreground">{t("subtitle")}</p>
-        </div>
-        <Link href={`/salary/received?tm=${timesheetMonth}`} className={buttonVariants({ variant: "secondary" })}>
-          <HandCoins className="size-4" />
-          {t("received.link")}
-        </Link>
+      <div className="space-y-1">
+        <h1 className="text-[28px] font-extrabold tracking-tight">{t("title")}</h1>
+        <p className="text-muted-foreground">{t("subtitle")}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -105,7 +104,15 @@ export default async function SalaryPage({ searchParams }: PageProps<"/salary">)
         ))}
       </div>
 
-      <SalaryCalculator currency={user.currency} defaultCountry={user.country} />
+      <ReceivedView
+        key={`received-${timesheetMonth}`}
+        month={timesheetMonth}
+        currency={user.currency}
+        // A sum saved in another currency is not shown as if it were in this one
+        saved={received && received.currency === user.currency ? received : null}
+        defaultTaxRate={timesheet?.params.taxRate ?? DEFAULT_PARAMS.taxRate}
+        sheet={sheetResult && sheetResult.paidMinutes > 0 ? { weights: sheetResult.days.map((d) => d.paidMinutes), expectedNet: sheetResult.net } : null}
+      />
       {timesheet && (
         <TimesheetCard
           key={timesheetMonth}

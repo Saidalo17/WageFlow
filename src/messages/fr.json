@@ -594,7 +594,7 @@
     "save": "Enregistrer le calcul",
     "historyTitle": "Historique",
     "historyEmpty": "Aucun calcul enregistré pour l’instant",
-    "historyEmptyHint": "Remplissez le calculateur et enregistrez : chaque calcul reste ici.",
+    "historyEmptyHint": "Remplissez la feuille de postes et appuyez sur « Ajouter à l'historique des salaires » : tout reste ici.",
     "grossShort": "Brut {amount}",
     "deductionsShort": "retenues {amount}",
     "bonusHistoryTitle": "Primes et bonus",

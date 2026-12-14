@@ -594,7 +594,7 @@
     "save": "Save calculation",
     "historyTitle": "History",
     "historyEmpty": "No saved calculations yet",
-    "historyEmptyHint": "Fill in the calculator and save it: every calculation stays here.",
+    "historyEmptyHint": "Fill in the shift timesheet and press “Add to salary history”: every record stays here.",
     "grossShort": "Gross {amount}",
     "deductionsShort": "deductions {amount}",
     "bonusHistoryTitle": "Bonuses and premiums",

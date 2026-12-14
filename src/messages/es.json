@@ -594,7 +594,7 @@
     "save": "Guardar cálculo",
     "historyTitle": "Historial",
     "historyEmpty": "Aún no hay cálculos guardados",
-    "historyEmptyHint": "Rellena la calculadora y guarda: cada cálculo se queda aquí.",
+    "historyEmptyHint": "Rellena la planilla de turnos y pulsa «Añadir al historial de salarios»: todo queda aquí.",
     "grossShort": "Bruto {amount}",
     "deductionsShort": "deducciones {amount}",
     "bonusHistoryTitle": "Bonos y primas",

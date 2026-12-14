@@ -594,7 +594,7 @@
     "save": "保存计算",
     "historyTitle": "历史记录",
     "historyEmpty": "还没有保存的计算",
-    "historyEmptyHint": "填写计算器并保存，每次计算都会保留在这里。",
+    "historyEmptyHint": "填写排班考勤表并点击“添加到工资记录”,所有记录都会保存在这里。",
     "grossShort": "税前 {amount}",
     "deductionsShort": "扣除 {amount}",
     "bonusHistoryTitle": "奖金与补贴",

@@ -594,7 +594,7 @@
     "save": "計算を保存",
     "historyTitle": "履歴",
     "historyEmpty": "保存された計算はまだありません",
-    "historyEmptyHint": "計算機に入力して保存すると、ここに残ります。",
+    "historyEmptyHint": "シフト勤務表を入力して「給与履歴に追加」を押すと、記録はここに残ります。",
     "grossShort": "総支給 {amount}",
     "deductionsShort": "控除 {amount}",
     "bonusHistoryTitle": "賞与・手当",

@@ -594,7 +594,7 @@
     "save": "계산 저장",
     "historyTitle": "기록",
     "historyEmpty": "저장된 계산이 아직 없습니다",
-    "historyEmptyHint": "계산기에 입력하고 저장하면 모든 계산이 여기에 남습니다.",
+    "historyEmptyHint": "교대 근무표를 작성하고 “급여 기록에 추가”를 누르면 기록이 여기에 남습니다.",
     "grossShort": "총급여 {amount}",
     "deductionsShort": "공제 {amount}",
     "bonusHistoryTitle": "상여금 및 보너스",

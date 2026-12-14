@@ -594,7 +594,7 @@
     "save": "حفظ الحساب",
     "historyTitle": "السجل",
     "historyEmpty": "لا توجد حسابات محفوظة بعد",
-    "historyEmptyHint": "املأ الحاسبة واحفظها: تبقى كل عملية حساب هنا.",
+    "historyEmptyHint": "املأ جدول الورديات واضغط «إضافة إلى سجل الرواتب»: تبقى كل السجلات هنا.",
     "grossShort": "الإجمالي {amount}",
     "deductionsShort": "الاستقطاعات {amount}",
     "bonusHistoryTitle": "المكافآت والعلاوات",

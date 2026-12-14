@@ -18,7 +18,7 @@ export async function saveReceivedAction(input: unknown): Promise<ReceivedAction
     console.error("saveReceivedAction failed", e instanceof Error ? e.message : e);
     return { ok: false, error: "generic" };
   }
-  revalidatePath("/salary/received");
+  revalidatePath("/salary");
   return { ok: true };
 }
 
@@ -32,6 +32,6 @@ export async function removeReceivedAction(month: unknown): Promise<ReceivedActi
     console.error("removeReceivedAction failed", e instanceof Error ? e.message : e);
     return { ok: false, error: "generic" };
   }
-  revalidatePath("/salary/received");
+  revalidatePath("/salary");
   return { ok: true };
 }

@@ -594,7 +594,7 @@
     "save": "Berechnung speichern",
     "historyTitle": "Verlauf",
     "historyEmpty": "Noch keine gespeicherten Berechnungen",
-    "historyEmptyHint": "Fülle den Rechner aus und speichere: Jede Berechnung bleibt hier.",
+    "historyEmptyHint": "Fülle den Schichtplan aus und drücke „Zur Gehaltshistorie hinzufügen“: Alle Einträge bleiben hier.",
     "grossShort": "Brutto {amount}",
     "deductionsShort": "Abzüge {amount}",
     "bonusHistoryTitle": "Boni und Prämien",
