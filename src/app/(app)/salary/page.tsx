@@ -1,3 +1,7 @@
+import { TimesheetCard } from "@/components/salary/timesheet-card";
+import { todayISO } from "@/lib/format";
+import { getTimesheet, lastTimesheetParams } from "@/lib/services/timesheets";
+import { DEFAULT_PARAMS, isMonthKey } from "@/lib/timesheet";
 import { intlLocale } from "@/lib/intl-locale";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -22,6 +26,17 @@ export async function generateMetadata() {
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
+/** Null when it can not be read (for example before the database has been migrated): the page still works. */
+async function loadTimesheet(userId: string, month: string) {
+  try {
+    const saved = await getTimesheet(userId, month);
+    return saved ?? { params: (await lastTimesheetParams(userId)) ?? DEFAULT_PARAMS, days: [] };
+  } catch (e) {
+    console.error("loadTimesheet failed", e instanceof Error ? e.message : e);
+    return null;
+  }
+}
+
 export default async function SalaryPage({ searchParams }: PageProps<"/salary">) {
   const user = await getCurrentUser();
   const sp = await searchParams;
@@ -35,6 +50,10 @@ export default async function SalaryPage({ searchParams }: PageProps<"/salary">)
     salaryMonthlyTotals(user.id, user.currency, monthKeys(24, now)[0]),
     listSchedules(user.id),
   ]);
+  // The shift timesheet of the chosen month (?tm=YYYY-MM), or an empty one with the last used rates
+  const asked = first(sp.tm);
+  const timesheetMonth = typeof asked === "string" && isMonthKey(asked) ? asked : todayISO().slice(0, 7);
+  const timesheet = await loadTimesheet(user.id, timesheetMonth);
   // The latest saved net pay in the main currency: a good first guess for what the next payment will be.
   const suggestedNet = records.find((r) => r.currency === user.currency)?.net ?? null;
 
@@ -79,6 +98,15 @@ export default async function SalaryPage({ searchParams }: PageProps<"/salary">)
       </div>
 
       <SalaryCalculator currency={user.currency} defaultCountry={user.country} />
+      {timesheet && (
+        <TimesheetCard
+          key={timesheetMonth}
+          month={timesheetMonth}
+          currency={user.currency}
+          initialParams={timesheet.params}
+          initialDays={timesheet.days}
+        />
+      )}
       <SalaryAnalytics currency={user.currency} months={months} totals={totals} now={now} />
       <PayPlanner schedules={schedules} currency={user.currency} suggestedNet={suggestedNet} />
       <SalaryReportLinks years={[...new Set(totals.map((m) => Number(m.month.slice(0, 4))))].sort((a, b) => b - a)} />
