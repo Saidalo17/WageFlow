@@ -550,7 +550,8 @@
     "modes": {
       "monthly": "Aylık maaş",
       "hourly": "Saatlik",
-      "daily": "Günlük"
+      "daily": "Günlük",
+      "shifts": "Vardiyalar"
     },
     "rate": {
       "monthly": "Aylık maaş",
@@ -768,6 +769,62 @@
         "notFound": "Ödeme günü bulunamadı",
         "invalid": "Lütfen formu kontrol edin",
         "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin"
+      }
+    },
+    "timesheet": {
+      "title": "Vardiya puantajı",
+      "hint": "Her vardiyayı 16:00-03:00 olarak, yemek molası varsa 16:00-03:00 / 21:00 olarak yazın (/ sonrası molanın başlangıcıdır). Gece saatleri 22:00–06:00; gece yarısından sonra ertesi günün türü geçerlidir.",
+      "month": "Ay",
+      "params": "Ücretler ve kurallar",
+      "baseSalary": "Temel maaş",
+      "coefficient": "Brütleştirme katsayısı",
+      "coefficientHint": "Brüt maaş = temel maaş × bu sayı",
+      "normHours": "Ayın standart saatleri",
+      "lunch": "“/” sonrası mola, dakika",
+      "night": "Gece zammı, ×",
+      "holiday": "Tatil zammı, ×",
+      "sickHours": "Hastalık günü, saat",
+      "sickShare": "Hastalık ödemesi, %",
+      "taxRate": "Gelir vergisi, %",
+      "tax": "Gelir vergisi",
+      "nextHoliday": "Gelecek ayın 1’i tatil",
+      "date": "Tarih",
+      "shift": "Vardiya",
+      "type": "Gün türü",
+      "dayH": "Gündüz s",
+      "nightH": "Gece s",
+      "paidH": "Ücretli s",
+      "amount": "Brüt",
+      "types": {
+        "normal": "Normal",
+        "holiday": "Tatil",
+        "sick": "Hastalık",
+        "unpaid": "Ücretsiz"
+      },
+      "worked": "Çalışılan saat",
+      "paid": "Ücretli saat",
+      "overNorm": "Standarda göre",
+      "gross": "Brüt ücret",
+      "net": "Net ücret",
+      "save": "Puantajı kaydet",
+      "saved": "Puantaj kaydedildi",
+      "addHistory": "Maaş geçmişine ekle",
+      "added": "Maaş geçmişine eklendi",
+      "payDate": "Ödeme tarihi",
+      "name": "Başlık (isteğe bağlı)",
+      "addIncome": "Net ücreti gelirlerime de ekle",
+      "load": "Excel’den yükle",
+      "loaded": "Dosyadan {count} gün yüklendi",
+      "clear": "Ayı temizle",
+      "currencyNote": "Tutarlar ana para biriminiz {currency} cinsindendir.",
+      "errors": {
+        "shift": "Vardiyayı kontrol edin: örneğin 16:00-03:00 veya 16:00-03:00 / 21:00",
+        "params": "Ücretleri ve kuralları kontrol edin",
+        "nothing": "Henüz ücretli saat yok",
+        "date": "Geçerli bir tarih girin",
+        "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin",
+        "incomeFailed": "Kaydedildi ama gelir eklenemedi",
+        "file": "Bu dosya puantaj şablonuna benzemiyor"
       }
     }
   },

@@ -8,6 +8,8 @@
 
 export const SALARY_MODES = ["monthly", "hourly", "daily"] as const;
 export type SalaryMode = (typeof SALARY_MODES)[number];
+/** A saved record also can come from the shift timesheet, which is not a calculator tab. */
+export type SalaryRecordMode = SalaryMode | "shifts";
 
 export type Deduction = {
   label: string;

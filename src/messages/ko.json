@@ -550,7 +550,8 @@
     "modes": {
       "monthly": "월급",
       "hourly": "시급",
-      "daily": "일급"
+      "daily": "일급",
+      "shifts": "교대 근무"
     },
     "rate": {
       "monthly": "월급",
@@ -768,6 +769,62 @@
         "notFound": "급여일을 찾을 수 없습니다",
         "invalid": "입력 내용을 확인하세요",
         "generic": "문제가 발생했습니다. 다시 시도하세요"
+      }
+    },
+    "timesheet": {
+      "title": "교대 근무표",
+      "hint": "근무를 16:00-03:00, 점심이 있었다면 16:00-03:00 / 21:00(/ 뒤는 점심 시작 시각) 형식으로 입력하세요. 야간 시간은 22:00–06:00이며, 자정 이후에는 다음 날의 유형이 적용됩니다.",
+      "month": "월",
+      "params": "단가와 규칙",
+      "baseSalary": "기본급",
+      "coefficient": "환산 계수",
+      "coefficientHint": "총 급여 = 기본급 × 이 값",
+      "normHours": "이번 달 소정 근로시간",
+      "lunch": "“/” 점심, 분",
+      "night": "야간 가산(×)",
+      "holiday": "공휴일 가산(×)",
+      "sickHours": "병가 1일 시간",
+      "sickShare": "병가 지급률(%)",
+      "taxRate": "소득세(%)",
+      "tax": "소득세",
+      "nextHoliday": "다음 달 1일이 공휴일",
+      "date": "날짜",
+      "shift": "근무",
+      "type": "일 유형",
+      "dayH": "주간 h",
+      "nightH": "야간 h",
+      "paidH": "지급 h",
+      "amount": "세전",
+      "types": {
+        "normal": "평일",
+        "holiday": "공휴일",
+        "sick": "병가",
+        "unpaid": "무급"
+      },
+      "worked": "근무 시간",
+      "paid": "지급 시간",
+      "overNorm": "소정 대비",
+      "gross": "세전 급여",
+      "net": "실수령액",
+      "save": "근무표 저장",
+      "saved": "근무표를 저장했습니다",
+      "addHistory": "급여 기록에 추가",
+      "added": "급여 기록에 추가했습니다",
+      "payDate": "지급일",
+      "name": "제목(선택)",
+      "addIncome": "실수령액을 수입에도 추가",
+      "load": "Excel에서 불러오기",
+      "loaded": "파일에서 {count}일을 불러왔습니다",
+      "clear": "이번 달 비우기",
+      "currencyNote": "금액은 기본 통화 {currency} 기준입니다.",
+      "errors": {
+        "shift": "근무를 확인하세요: 예) 16:00-03:00 또는 16:00-03:00 / 21:00",
+        "params": "단가와 규칙을 확인하세요",
+        "nothing": "아직 지급 시간이 없습니다",
+        "date": "올바른 날짜를 입력하세요",
+        "generic": "문제가 발생했습니다. 다시 시도하세요",
+        "incomeFailed": "저장했지만 수입을 추가하지 못했습니다",
+        "file": "근무표 양식 파일이 아닌 것 같습니다"
       }
     }
   },

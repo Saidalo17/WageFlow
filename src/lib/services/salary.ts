@@ -2,7 +2,7 @@ import { and, desc, eq, gte, inArray, lte, sql } from "drizzle-orm";
 import type { SQLiteColumn } from "drizzle-orm/sqlite-core";
 import { db } from "@/lib/db/client";
 import { salaryBonuses, salaryRecords } from "@/lib/db/schema";
-import type { Deduction, SalaryMode, SalaryResult } from "@/lib/salary";
+import type { Deduction, SalaryRecordMode, SalaryResult } from "@/lib/salary";
 import type { MonthTotals } from "@/lib/salary-stats";
 
 /**
@@ -15,7 +15,7 @@ export type SalaryRecordValues = {
   country: string | null;
   title: string | null;
   payDate: string;
-  mode: SalaryMode;
+  mode: SalaryRecordMode;
   rate: number;
   quantity: number;
   monthHours: number;
@@ -32,7 +32,7 @@ export type SalaryRecordRow = {
   currency: string;
   title: string | null;
   payDate: string;
-  mode: SalaryMode;
+  mode: SalaryRecordMode;
   rate: number;
   quantity: number;
   overtimeHours: number;

@@ -550,7 +550,8 @@
     "modes": {
       "monthly": "Monatsgehalt",
       "hourly": "Stündlich",
-      "daily": "Täglich"
+      "daily": "Täglich",
+      "shifts": "Schichten"
     },
     "rate": {
       "monthly": "Monatsgehalt",
@@ -768,6 +769,62 @@
         "notFound": "Zahltag nicht gefunden",
         "invalid": "Bitte prüfe das Formular",
         "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut"
+      }
+    },
+    "timesheet": {
+      "title": "Schichtplan",
+      "hint": "Gib jede Schicht als 16:00-03:00 ein, oder als 16:00-03:00 / 21:00, wenn es eine Pause gab (nach / steht ihr Beginn). Nachtstunden sind 22:00–06:00; nach Mitternacht gilt der Typ des Folgetags.",
+      "month": "Monat",
+      "params": "Sätze und Regeln",
+      "baseSalary": "Grundgehalt",
+      "coefficient": "Hochrechnungsfaktor",
+      "coefficientHint": "Bruttogehalt = Grundgehalt × diese Zahl",
+      "normHours": "Sollstunden im Monat",
+      "lunch": "Pause nach „/“, Minuten",
+      "night": "Nachtzuschlag, ×",
+      "holiday": "Feiertagszuschlag, ×",
+      "sickHours": "Krankheitstag, Stunden",
+      "sickShare": "Krankengeld, %",
+      "taxRate": "Einkommensteuer, %",
+      "tax": "Einkommensteuer",
+      "nextHoliday": "Der 1. des nächsten Monats ist ein Feiertag",
+      "date": "Datum",
+      "shift": "Schicht",
+      "type": "Tagestyp",
+      "dayH": "Tag h",
+      "nightH": "Nacht h",
+      "paidH": "Bezahlte h",
+      "amount": "Brutto",
+      "types": {
+        "normal": "Normal",
+        "holiday": "Feiertag",
+        "sick": "Krank",
+        "unpaid": "Unbezahlt"
+      },
+      "worked": "Gearbeitete Stunden",
+      "paid": "Bezahlte Stunden",
+      "overNorm": "Gegenüber dem Soll",
+      "gross": "Bruttolohn",
+      "net": "Nettolohn",
+      "save": "Schichtplan speichern",
+      "saved": "Schichtplan gespeichert",
+      "addHistory": "Zur Gehaltshistorie hinzufügen",
+      "added": "Zur Gehaltshistorie hinzugefügt",
+      "payDate": "Zahltag",
+      "name": "Titel (optional)",
+      "addIncome": "Nettolohn auch zu meinen Einnahmen hinzufügen",
+      "load": "Aus Excel laden",
+      "loaded": "{count} Tage aus der Datei geladen",
+      "clear": "Monat leeren",
+      "currencyNote": "Beträge in {currency}, deiner Hauptwährung.",
+      "errors": {
+        "shift": "Prüfe die Schicht: z. B. 16:00-03:00 oder 16:00-03:00 / 21:00",
+        "params": "Prüfe Sätze und Regeln",
+        "nothing": "Noch keine bezahlten Stunden",
+        "date": "Gib ein gültiges Datum ein",
+        "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut",
+        "incomeFailed": "Gespeichert, aber die Einnahme konnte nicht hinzugefügt werden",
+        "file": "Diese Datei sieht nicht nach der Stundenzettel-Vorlage aus"
       }
     }
   },

@@ -550,7 +550,8 @@
     "modes": {
       "monthly": "Salaire mensuel",
       "hourly": "Horaire",
-      "daily": "Journalier"
+      "daily": "Journalier",
+      "shifts": "Postes"
     },
     "rate": {
       "monthly": "Salaire mensuel",
@@ -768,6 +769,62 @@
         "notFound": "Date de paie introuvable",
         "invalid": "Vérifiez le formulaire",
         "generic": "Une erreur s’est produite. Veuillez réessayer"
+      }
+    },
+    "timesheet": {
+      "title": "Feuille de postes",
+      "hint": "Saisissez chaque poste sous la forme 16:00-03:00, ou 16:00-03:00 / 21:00 s'il y a eu un repas (après / : son heure de début). Les heures de nuit vont de 22:00 à 06:00 ; après minuit, le type du jour suivant s'applique.",
+      "month": "Mois",
+      "params": "Taux et règles",
+      "baseSalary": "Salaire de base",
+      "coefficient": "Coefficient de majoration",
+      "coefficientHint": "Salaire brut = salaire de base × ce nombre",
+      "normHours": "Heures normales du mois",
+      "lunch": "Repas après « / », minutes",
+      "night": "Majoration de nuit, ×",
+      "holiday": "Majoration fériée, ×",
+      "sickHours": "Jour de maladie, heures",
+      "sickShare": "Paie maladie, %",
+      "taxRate": "Impôt sur le revenu, %",
+      "tax": "Impôt sur le revenu",
+      "nextHoliday": "Le 1er du mois suivant est férié",
+      "date": "Date",
+      "shift": "Poste",
+      "type": "Type de jour",
+      "dayH": "H jour",
+      "nightH": "H nuit",
+      "paidH": "H payées",
+      "amount": "Brut",
+      "types": {
+        "normal": "Normal",
+        "holiday": "Férié",
+        "sick": "Maladie",
+        "unpaid": "Sans solde"
+      },
+      "worked": "Heures travaillées",
+      "paid": "Heures payées",
+      "overNorm": "Par rapport à la norme",
+      "gross": "Salaire brut",
+      "net": "Salaire net",
+      "save": "Enregistrer la feuille",
+      "saved": "Feuille enregistrée",
+      "addHistory": "Ajouter à l'historique des salaires",
+      "added": "Ajouté à l'historique des salaires",
+      "payDate": "Date de paie",
+      "name": "Titre (facultatif)",
+      "addIncome": "Ajouter aussi le net à mes revenus",
+      "load": "Charger depuis Excel",
+      "loaded": "{count} jours chargés depuis le fichier",
+      "clear": "Vider le mois",
+      "currencyNote": "Les montants sont en {currency}, votre devise principale.",
+      "errors": {
+        "shift": "Vérifiez le poste : par exemple 16:00-03:00 ou 16:00-03:00 / 21:00",
+        "params": "Vérifiez les taux et les règles",
+        "nothing": "Aucune heure payée pour l'instant",
+        "date": "Saisissez une date valide",
+        "generic": "Une erreur s'est produite. Veuillez réessayer",
+        "incomeFailed": "Enregistré, mais le revenu n'a pas pu être ajouté",
+        "file": "Ce fichier ne ressemble pas au modèle de feuille d'heures"
       }
     }
   },

@@ -550,7 +550,8 @@
     "modes": {
       "monthly": "月薪",
       "hourly": "按小时",
-      "daily": "按天"
+      "daily": "按天",
+      "shifts": "班次"
     },
     "rate": {
       "monthly": "月薪",
@@ -768,6 +769,62 @@
         "notFound": "未找到发薪日",
         "invalid": "请检查表单",
         "generic": "出了点问题，请重试"
+      }
+    },
+    "timesheet": {
+      "title": "排班考勤表",
+      "hint": "每个班次按 16:00-03:00 填写;如有午餐,写作 16:00-03:00 / 21:00(/ 后为午餐开始时间)。夜间时段为 22:00–06:00;过零点后按次日类型计算。",
+      "month": "月份",
+      "params": "费率与规则",
+      "baseSalary": "基本工资",
+      "coefficient": "换算系数",
+      "coefficientHint": "税前工资 = 基本工资 × 该数值",
+      "normHours": "本月标准工时",
+      "lunch": "“/”后的午餐(分钟)",
+      "night": "夜班系数(×)",
+      "holiday": "节假日系数(×)",
+      "sickHours": "病假一天工时",
+      "sickShare": "病假工资(%)",
+      "taxRate": "个人所得税(%)",
+      "tax": "个人所得税",
+      "nextHoliday": "下月1日是节假日",
+      "date": "日期",
+      "shift": "班次",
+      "type": "日期类型",
+      "dayH": "白班h",
+      "nightH": "夜班h",
+      "paidH": "计薪h",
+      "amount": "应发",
+      "types": {
+        "normal": "工作日",
+        "holiday": "节假日",
+        "sick": "病假",
+        "unpaid": "无薪"
+      },
+      "worked": "实际工时",
+      "paid": "计薪工时",
+      "overNorm": "与标准相比",
+      "gross": "应发工资",
+      "net": "实发工资",
+      "save": "保存考勤表",
+      "saved": "考勤表已保存",
+      "addHistory": "添加到工资记录",
+      "added": "已添加到工资记录",
+      "payDate": "发薪日",
+      "name": "标题(可选)",
+      "addIncome": "同时将实发工资记入收入",
+      "load": "从 Excel 导入",
+      "loaded": "已从文件导入 {count} 天",
+      "clear": "清空本月",
+      "currencyNote": "金额以你的主币种 {currency} 计。",
+      "errors": {
+        "shift": "请检查班次:例如 16:00-03:00 或 16:00-03:00 / 21:00",
+        "params": "请检查费率与规则",
+        "nothing": "还没有计薪工时",
+        "date": "请输入有效日期",
+        "generic": "出了点问题。请重试",
+        "incomeFailed": "已保存,但无法添加收入",
+        "file": "该文件不像考勤表模板"
       }
     }
   },

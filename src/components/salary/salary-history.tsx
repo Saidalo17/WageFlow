@@ -18,14 +18,14 @@ import {
 } from "@/components/ui/dialog";
 import { formatDate } from "@/lib/format";
 import { formatMoney } from "@/lib/money";
-import type { SalaryMode } from "@/lib/salary";
+import type { SalaryRecordMode } from "@/lib/salary";
 
 export type HistoryRecord = {
   id: string;
   currency: string;
   title: string | null;
   payDate: string;
-  mode: SalaryMode;
+  mode: SalaryRecordMode;
   gross: number;
   net: number;
   overtimePay: number;

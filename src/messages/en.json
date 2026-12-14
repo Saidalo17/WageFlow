@@ -550,7 +550,8 @@
     "modes": {
       "monthly": "Monthly salary",
       "hourly": "Hourly",
-      "daily": "Daily"
+      "daily": "Daily",
+      "shifts": "Shifts"
     },
     "rate": {
       "monthly": "Monthly salary",
@@ -768,6 +769,62 @@
         "notFound": "Pay date not found",
         "invalid": "Please check the form",
         "generic": "Something went wrong. Please try again"
+      }
+    },
+    "timesheet": {
+      "title": "Shift timesheet",
+      "hint": "Type each shift as 16:00-03:00, or 16:00-03:00 / 21:00 when there was a lunch (the time after / is when it started). Night hours are 22:00–06:00; after midnight the next day’s type applies.",
+      "month": "Month",
+      "params": "Rates and rules",
+      "baseSalary": "Base salary",
+      "coefficient": "Gross-up coefficient",
+      "coefficientHint": "Gross salary = base salary × this number",
+      "normHours": "Standard hours this month",
+      "lunch": "Lunch after “/”, minutes",
+      "night": "Night rate, ×",
+      "holiday": "Holiday rate, ×",
+      "sickHours": "Sick day, hours",
+      "sickShare": "Sick pay, %",
+      "taxRate": "Income tax, %",
+      "tax": "Income tax",
+      "nextHoliday": "The 1st of next month is a holiday",
+      "date": "Date",
+      "shift": "Shift",
+      "type": "Day type",
+      "dayH": "Day h",
+      "nightH": "Night h",
+      "paidH": "Paid h",
+      "amount": "Gross",
+      "types": {
+        "normal": "Normal",
+        "holiday": "Holiday",
+        "sick": "Sick leave",
+        "unpaid": "Unpaid"
+      },
+      "worked": "Hours worked",
+      "paid": "Paid hours",
+      "overNorm": "Against the standard",
+      "gross": "Gross pay",
+      "net": "Net pay",
+      "save": "Save timesheet",
+      "saved": "Timesheet saved",
+      "addHistory": "Add to salary history",
+      "added": "Added to the salary history",
+      "payDate": "Pay date",
+      "name": "Title (optional)",
+      "addIncome": "Also add the net pay to my income",
+      "load": "Load from Excel",
+      "loaded": "{count} days loaded from the file",
+      "clear": "Clear the month",
+      "currencyNote": "Amounts are in {currency}, your main currency.",
+      "errors": {
+        "shift": "Check the shift: for example 16:00-03:00 or 16:00-03:00 / 21:00",
+        "params": "Check the rates and rules",
+        "nothing": "There are no paid hours yet",
+        "date": "Enter a valid date",
+        "generic": "Something went wrong. Please try again",
+        "incomeFailed": "Saved, but the income could not be added",
+        "file": "This file does not look like the timesheet template"
       }
     }
   },

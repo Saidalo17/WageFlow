@@ -550,7 +550,8 @@
     "modes": {
       "monthly": "Salario mensual",
       "hourly": "Por hora",
-      "daily": "Por día"
+      "daily": "Por día",
+      "shifts": "Turnos"
     },
     "rate": {
       "monthly": "Salario mensual",
@@ -768,6 +769,62 @@
         "notFound": "Fecha de pago no encontrada",
         "invalid": "Revisa el formulario",
         "generic": "Algo salió mal. Inténtalo de nuevo"
+      }
+    },
+    "timesheet": {
+      "title": "Planilla de turnos",
+      "hint": "Escribe cada turno como 16:00-03:00, o 16:00-03:00 / 21:00 si hubo almuerzo (después de / va su hora de inicio). Las horas nocturnas son 22:00–06:00; tras la medianoche rige el tipo del día siguiente.",
+      "month": "Mes",
+      "params": "Tarifas y reglas",
+      "baseSalary": "Salario base",
+      "coefficient": "Coeficiente de elevación",
+      "coefficientHint": "Salario bruto = salario base × este número",
+      "normHours": "Horas estándar del mes",
+      "lunch": "Almuerzo tras «/», minutos",
+      "night": "Recargo nocturno, ×",
+      "holiday": "Recargo festivo, ×",
+      "sickHours": "Día de baja, horas",
+      "sickShare": "Pago de baja, %",
+      "taxRate": "Impuesto sobre la renta, %",
+      "tax": "Impuesto sobre la renta",
+      "nextHoliday": "El día 1 del mes siguiente es festivo",
+      "date": "Fecha",
+      "shift": "Turno",
+      "type": "Tipo de día",
+      "dayH": "H diurnas",
+      "nightH": "H nocturnas",
+      "paidH": "H pagadas",
+      "amount": "Bruto",
+      "types": {
+        "normal": "Normal",
+        "holiday": "Festivo",
+        "sick": "Baja médica",
+        "unpaid": "Sin sueldo"
+      },
+      "worked": "Horas trabajadas",
+      "paid": "Horas pagadas",
+      "overNorm": "Respecto al estándar",
+      "gross": "Salario bruto",
+      "net": "Salario neto",
+      "save": "Guardar planilla",
+      "saved": "Planilla guardada",
+      "addHistory": "Añadir al historial de salarios",
+      "added": "Añadido al historial de salarios",
+      "payDate": "Fecha de pago",
+      "name": "Título (opcional)",
+      "addIncome": "Añadir también el neto a mis ingresos",
+      "load": "Cargar desde Excel",
+      "loaded": "{count} días cargados del archivo",
+      "clear": "Vaciar el mes",
+      "currencyNote": "Los importes están en {currency}, tu moneda principal.",
+      "errors": {
+        "shift": "Revisa el turno: por ejemplo 16:00-03:00 o 16:00-03:00 / 21:00",
+        "params": "Revisa las tarifas y reglas",
+        "nothing": "Todavía no hay horas pagadas",
+        "date": "Introduce una fecha válida",
+        "generic": "Algo salió mal. Inténtalo de nuevo",
+        "incomeFailed": "Guardado, pero no se pudo añadir el ingreso",
+        "file": "Este archivo no parece la plantilla de horas"
       }
     }
   },

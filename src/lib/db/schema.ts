@@ -156,7 +156,7 @@ export const salaryRecords = sqliteTable(
     title: text("title"),
     /** Date the salary is (or was) paid, YYYY-MM-DD */
     payDate: text("pay_date").notNull(),
-    mode: text("mode", { enum: ["monthly", "hourly", "daily"] }).notNull(),
+    mode: text("mode", { enum: ["monthly", "hourly", "daily", "shifts"] }).notNull(),
     /** Monthly salary, hourly rate or daily rate, depending on `mode`. */
     rate: integer("rate").notNull(),
     /** Hours (hourly) or days (daily) worked, in hundredths. 0 for monthly. */
@@ -341,4 +341,21 @@ export const emailTokens = sqliteTable(
     createdAt: createdAt(),
   },
   (t) => [uniqueIndex("email_tokens_hash").on(t.tokenHash), index("email_tokens_user").on(t.userId, t.purpose)],
+);
+
+/** The shift timesheet of one month, as typed: the parameters and one entry per date (JSON). */
+export const timesheets = sqliteTable(
+  "timesheets",
+  {
+    id: id(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    /** "YYYY-MM" */
+    month: text("month").notNull(),
+    params: text("params").notNull(),
+    days: text("days").notNull(),
+    updatedAt: integer("updated_at").notNull(),
+  },
+  (t) => [uniqueIndex("timesheets_user_month").on(t.userId, t.month)],
 );

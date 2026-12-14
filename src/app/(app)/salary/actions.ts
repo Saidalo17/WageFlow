@@ -3,9 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { calculateWithTaxes } from "@/lib/salary-tax";
 import { minorDigits } from "@/lib/money";
-import { listCategories } from "@/lib/services/categories";
+import { addPayAsIncome } from "@/lib/services/salary-income";
 import { deleteSalaryRecord, insertSalaryRecord } from "@/lib/services/salary";
-import { insertTransaction } from "@/lib/services/transactions";
 import { getCurrentUser } from "@/lib/session";
 import { salaryIdSchema, salaryRecordSchema } from "@/lib/validators/salary";
 import { MAX_AMOUNT_MAJOR } from "@/lib/validators/transaction";
@@ -79,24 +78,14 @@ export async function saveSalaryRecord(input: unknown): Promise<ActionResult> {
     return { ok: false, error: "generic" };
   }
 
-  // Optionally record the net pay as income, under "Salary" (or the first active income category).
+  // Optionally record the net pay as income
   if (v.addToIncome && result.net > 0) {
-    const income = (await listCategories(user.id)).filter((c) => c.type === "income" && !c.isArchived);
-    const category = income.find((c) => c.systemKey === "salary") ?? income[0];
-    if (category) {
-      try {
-        await insertTransaction(user.id, {
-          type: "income",
-          categoryId: category.id,
-          amount: result.net,
-          occurredOn: v.payDate,
-          note: v.title,
-        });
-      } catch (e) {
-        console.error("saveSalaryRecord income failed", e instanceof Error ? e.message : e);
-        revalidatePath("/", "layout");
-        return { ok: false, error: "incomeFailed" };
-      }
+    try {
+      await addPayAsIncome(user.id, { net: result.net, payDate: v.payDate, note: v.title });
+    } catch (e) {
+      console.error("saveSalaryRecord income failed", e instanceof Error ? e.message : e);
+      revalidatePath("/", "layout");
+      return { ok: false, error: "incomeFailed" };
     }
   }
 
