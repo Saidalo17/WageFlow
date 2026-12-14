@@ -826,6 +826,42 @@
         "incomeFailed": "Guardado, pero no se pudo añadir el ingreso",
         "file": "Este archivo no parece la plantilla de horas"
       }
+    },
+    "received": {
+      "title": "Recibido en mano",
+      "link": "Recibido en mano",
+      "subtitle": "Introduce lo que realmente llegó: la app calcula el sueldo antes de impuestos y lo reparte por días.",
+      "back": "Volver a salario",
+      "month": "Mes",
+      "amount": "Importe recibido",
+      "taxRate": "Impuesto, %",
+      "hint": "Si llegó en partes (anticipo y resto), introduce el total del mes.",
+      "save": "Guardar importe",
+      "saved": "Importe guardado",
+      "remove": "Eliminar",
+      "removed": "Eliminado",
+      "empty": "Introduce el importe recibido para ver el cálculo día a día.",
+      "gross": "Sueldo antes de impuestos",
+      "tax": "Impuesto",
+      "net": "En mano",
+      "expected": "Según tu planilla deberías recibir",
+      "equal": "Coincide con tu planilla.",
+      "less": "Recibiste {amount} menos.",
+      "more": "Recibiste {amount} más.",
+      "byDay": "Día a día",
+      "basisTimesheet": "Repartido según tu planilla, en proporción a las horas pagadas de cada día.",
+      "basisWeekdays": "No hay planilla este mes, así que se reparte por igual entre los días laborables (lun–vie).",
+      "openTimesheet": "Rellenar la planilla",
+      "date": "Fecha",
+      "hours": "H pagadas",
+      "grossDay": "Antes de impuestos",
+      "taxDay": "Impuesto",
+      "netDay": "En mano",
+      "errors": {
+        "amount": "Introduce el importe recibido",
+        "tax": "Introduce un impuesto de 0 a 90",
+        "generic": "Algo salió mal. Inténtalo de nuevo"
+      }
     }
   },
   "import": {

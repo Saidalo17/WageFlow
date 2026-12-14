@@ -826,6 +826,42 @@
         "incomeFailed": "Gespeichert, aber die Einnahme konnte nicht hinzugefügt werden",
         "file": "Diese Datei sieht nicht nach der Stundenzettel-Vorlage aus"
       }
+    },
+    "received": {
+      "title": "Ausgezahlt erhalten",
+      "link": "Ausgezahlt erhalten",
+      "subtitle": "Gib ein, was wirklich angekommen ist: Die App berechnet den Lohn vor Steuer und verteilt ihn auf die Tage.",
+      "back": "Zurück zum Gehalt",
+      "month": "Monat",
+      "amount": "Erhaltener Betrag",
+      "taxRate": "Steuer, %",
+      "hint": "Kam das Geld in Teilen (Abschlag und Rest), gib die Monatssumme ein.",
+      "save": "Betrag speichern",
+      "saved": "Betrag gespeichert",
+      "remove": "Löschen",
+      "removed": "Gelöscht",
+      "empty": "Gib den erhaltenen Betrag ein, um die Tagesberechnung zu sehen.",
+      "gross": "Lohn vor Steuer",
+      "tax": "Steuer",
+      "net": "Ausgezahlt",
+      "expected": "Laut Schichtplan solltest du erhalten",
+      "equal": "Das stimmt mit deinem Schichtplan überein.",
+      "less": "Du hast {amount} weniger erhalten.",
+      "more": "Du hast {amount} mehr erhalten.",
+      "byDay": "Tag für Tag",
+      "basisTimesheet": "Nach deinem Schichtplan verteilt, proportional zu den bezahlten Stunden je Tag.",
+      "basisWeekdays": "Für diesen Monat gibt es keinen Schichtplan, daher gleichmäßig auf die Werktage (Mo–Fr) verteilt.",
+      "openTimesheet": "Schichtplan ausfüllen",
+      "date": "Datum",
+      "hours": "Bezahlte h",
+      "grossDay": "Vor Steuer",
+      "taxDay": "Steuer",
+      "netDay": "Ausgezahlt",
+      "errors": {
+        "amount": "Gib den erhaltenen Betrag ein",
+        "tax": "Gib einen Steuersatz von 0 bis 90 ein",
+        "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut"
+      }
     }
   },
   "import": {

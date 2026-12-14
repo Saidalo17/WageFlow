@@ -826,6 +826,42 @@
         "incomeFailed": "已保存,但无法添加收入",
         "file": "该文件不像考勤表模板"
       }
+    },
+    "received": {
+      "title": "实际到手",
+      "link": "实际到手",
+      "subtitle": "输入实际到账金额,应用会算出税前工资并按天分摊。",
+      "back": "返回工资",
+      "month": "月份",
+      "amount": "到手金额",
+      "taxRate": "税率(%)",
+      "hint": "如果分几次到账(预支和余款),请输入当月总额。",
+      "save": "保存金额",
+      "saved": "金额已保存",
+      "remove": "删除",
+      "removed": "已删除",
+      "empty": "输入到手金额即可查看按天计算。",
+      "gross": "税前工资",
+      "tax": "税",
+      "net": "到手",
+      "expected": "按考勤表你应到手",
+      "equal": "与考勤表计算一致。",
+      "less": "你少收到了 {amount}。",
+      "more": "你多收到了 {amount}。",
+      "byDay": "按天明细",
+      "basisTimesheet": "按你的考勤表,依据每天的计薪工时按比例分摊。",
+      "basisWeekdays": "本月没有考勤表,金额平均分摊到工作日(周一至周五)。",
+      "openTimesheet": "填写考勤表",
+      "date": "日期",
+      "hours": "计薪h",
+      "grossDay": "税前",
+      "taxDay": "税",
+      "netDay": "到手",
+      "errors": {
+        "amount": "请输入到手金额",
+        "tax": "请输入 0 到 90 的税率",
+        "generic": "出了点问题。请重试"
+      }
     }
   },
   "import": {

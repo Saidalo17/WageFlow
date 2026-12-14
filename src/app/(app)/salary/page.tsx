@@ -3,7 +3,9 @@ import { todayISO } from "@/lib/format";
 import { getTimesheet, lastTimesheetParams } from "@/lib/services/timesheets";
 import { DEFAULT_PARAMS, isMonthKey } from "@/lib/timesheet";
 import { intlLocale } from "@/lib/intl-locale";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, HandCoins } from "lucide-react";
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Card } from "@/components/card";
 import { PayPlanner } from "@/components/salary/pay-planner";
@@ -74,9 +76,15 @@ export default async function SalaryPage({ searchParams }: PageProps<"/salary">)
 
   return (
     <div className="space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-[28px] font-extrabold tracking-tight">{t("title")}</h1>
-        <p className="text-muted-foreground">{t("subtitle")}</p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="space-y-1">
+          <h1 className="text-[28px] font-extrabold tracking-tight">{t("title")}</h1>
+          <p className="text-muted-foreground">{t("subtitle")}</p>
+        </div>
+        <Link href={`/salary/received?tm=${timesheetMonth}`} className={buttonVariants({ variant: "secondary" })}>
+          <HandCoins className="size-4" />
+          {t("received.link")}
+        </Link>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">

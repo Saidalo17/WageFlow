@@ -359,3 +359,23 @@ export const timesheets = sqliteTable(
   },
   (t) => [uniqueIndex("timesheets_user_month").on(t.userId, t.month)],
 );
+
+/** What the user says they actually received in hand for a month (all payments together). */
+export const salaryReceived = sqliteTable(
+  "salary_received",
+  {
+    id: id(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    /** "YYYY-MM" */
+    month: text("month").notNull(),
+    currency: text("currency").notNull(),
+    /** Amount in hand, minor units. */
+    net: integer("net").notNull(),
+    /** Income tax in hundredths of a percent: 12% = 1200. */
+    taxRate: integer("tax_rate").notNull(),
+    updatedAt: integer("updated_at").notNull(),
+  },
+  (t) => [uniqueIndex("salary_received_user_month").on(t.userId, t.month)],
+);

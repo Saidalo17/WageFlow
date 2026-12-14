@@ -826,6 +826,42 @@
         "incomeFailed": "Enregistré, mais le revenu n'a pas pu être ajouté",
         "file": "Ce fichier ne ressemble pas au modèle de feuille d'heures"
       }
+    },
+    "received": {
+      "title": "Reçu en main",
+      "link": "Reçu en main",
+      "subtitle": "Saisissez ce qui est réellement arrivé : l'application calcule le salaire avant impôt et le répartit par jour.",
+      "back": "Retour au salaire",
+      "month": "Mois",
+      "amount": "Montant reçu",
+      "taxRate": "Impôt, %",
+      "hint": "Si l'argent est arrivé en plusieurs fois (acompte puis solde), saisissez le total du mois.",
+      "save": "Enregistrer le montant",
+      "saved": "Montant enregistré",
+      "remove": "Supprimer",
+      "removed": "Supprimé",
+      "empty": "Saisissez le montant reçu pour voir le calcul jour par jour.",
+      "gross": "Salaire avant impôt",
+      "tax": "Impôt",
+      "net": "Net reçu",
+      "expected": "Selon votre feuille, vous devriez recevoir",
+      "equal": "Cela correspond à votre feuille.",
+      "less": "Vous avez reçu {amount} de moins.",
+      "more": "Vous avez reçu {amount} de plus.",
+      "byDay": "Jour par jour",
+      "basisTimesheet": "Réparti selon votre feuille, en proportion des heures payées de chaque jour.",
+      "basisWeekdays": "Pas de feuille pour ce mois : le montant est réparti à parts égales sur les jours ouvrés (lun–ven).",
+      "openTimesheet": "Remplir la feuille",
+      "date": "Date",
+      "hours": "H payées",
+      "grossDay": "Avant impôt",
+      "taxDay": "Impôt",
+      "netDay": "Net reçu",
+      "errors": {
+        "amount": "Saisissez le montant reçu",
+        "tax": "Saisissez un impôt de 0 à 90",
+        "generic": "Une erreur s'est produite. Veuillez réessayer"
+      }
     }
   },
   "import": {

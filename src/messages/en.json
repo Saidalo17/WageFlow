@@ -826,6 +826,42 @@
         "incomeFailed": "Saved, but the income could not be added",
         "file": "This file does not look like the timesheet template"
       }
+    },
+    "received": {
+      "title": "Received in hand",
+      "link": "Received in hand",
+      "subtitle": "Enter what actually arrived: the app works out the pay before tax and splits it by day.",
+      "back": "Back to salary",
+      "month": "Month",
+      "amount": "Amount received",
+      "taxRate": "Tax, %",
+      "hint": "If it came in parts (an advance and the rest), enter the total for the month.",
+      "save": "Save amount",
+      "saved": "Amount saved",
+      "remove": "Delete",
+      "removed": "Deleted",
+      "empty": "Enter the amount you received to see the day-by-day calculation.",
+      "gross": "Pay before tax",
+      "tax": "Tax",
+      "net": "In hand",
+      "expected": "By your timesheet you should receive",
+      "equal": "This matches your timesheet.",
+      "less": "You received {amount} less.",
+      "more": "You received {amount} more.",
+      "byDay": "Day by day",
+      "basisTimesheet": "Split by your timesheet, in proportion to the paid hours of each date.",
+      "basisWeekdays": "There is no timesheet for this month, so the amount is split evenly over weekdays (Mon–Fri).",
+      "openTimesheet": "Fill in the timesheet",
+      "date": "Date",
+      "hours": "Paid h",
+      "grossDay": "Before tax",
+      "taxDay": "Tax",
+      "netDay": "In hand",
+      "errors": {
+        "amount": "Enter the amount you received",
+        "tax": "Enter a tax rate from 0 to 90",
+        "generic": "Something went wrong. Please try again"
+      }
     }
   },
   "import": {

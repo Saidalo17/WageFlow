@@ -826,6 +826,42 @@
         "incomeFailed": "Kaydedildi ama gelir eklenemedi",
         "file": "Bu dosya puantaj şablonuna benzemiyor"
       }
+    },
+    "received": {
+      "title": "Ele geçen",
+      "link": "Ele geçen",
+      "subtitle": "Gerçekte ne geldiğini girin: uygulama vergi öncesi ücreti hesaplar ve günlere böler.",
+      "back": "Maaşa dön",
+      "month": "Ay",
+      "amount": "Alınan tutar",
+      "taxRate": "Vergi, %",
+      "hint": "Parça parça geldiyse (avans ve kalan), ayın toplamını girin.",
+      "save": "Tutarı kaydet",
+      "saved": "Tutar kaydedildi",
+      "remove": "Sil",
+      "removed": "Silindi",
+      "empty": "Günlük hesabı görmek için aldığınız tutarı girin.",
+      "gross": "Vergi öncesi ücret",
+      "tax": "Vergi",
+      "net": "Net",
+      "expected": "Puantaja göre almanız gereken",
+      "equal": "Puantajınızla uyuşuyor.",
+      "less": "{amount} daha az aldınız.",
+      "more": "{amount} daha fazla aldınız.",
+      "byDay": "Gün gün",
+      "basisTimesheet": "Puantajınıza göre, her günün ücretli saatleriyle orantılı bölündü.",
+      "basisWeekdays": "Bu ayın puantajı yok; tutar hafta içi günlerine (Pzt–Cum) eşit bölündü.",
+      "openTimesheet": "Puantajı doldur",
+      "date": "Tarih",
+      "hours": "Ücretli s",
+      "grossDay": "Vergi öncesi",
+      "taxDay": "Vergi",
+      "netDay": "Net",
+      "errors": {
+        "amount": "Aldığınız tutarı girin",
+        "tax": "0 ile 90 arasında vergi girin",
+        "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin"
+      }
     }
   },
   "import": {
