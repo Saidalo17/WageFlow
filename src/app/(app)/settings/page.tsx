@@ -4,10 +4,12 @@ import { CountryForm } from "@/components/settings/country-form";
 import { DeleteAccount } from "@/components/settings/delete-account";
 import { ExportSection } from "@/components/settings/export-section";
 import { PasswordForm } from "@/components/settings/password-form";
+import { TelegramLink } from "@/components/settings/telegram-link";
 import { TwoFactor } from "@/components/settings/two-factor";
 import { ProfileCard } from "@/components/settings/profile-card";
 import { ProfileForm } from "@/components/settings/profile-form";
 import { emailGateOpen } from "@/lib/services/recovery";
+import { isTelegramLinked, telegramConfigured } from "@/lib/services/telegram";
 import { backupCodesLeft, isTwoFactorEnabled } from "@/lib/services/two-factor";
 import { getCurrentUser } from "@/lib/session";
 import { isLocale } from "@/i18n/config";
@@ -20,7 +22,7 @@ export async function generateMetadata() {
 export default async function SettingsPage() {
   const user = await getCurrentUser();
   const t = await getTranslations("settings");
-  const [twoFactorOn, backupLeft, gateOpen] = await Promise.all([isTwoFactorEnabled(user.id), backupCodesLeft(user.id), emailGateOpen(user.id)]);
+  const [twoFactorOn, backupLeft, gateOpen, telegramOn] = await Promise.all([isTwoFactorEnabled(user.id), backupCodesLeft(user.id), emailGateOpen(user.id), isTelegramLinked(user.id)]);
 
   return (
     <div className="space-y-6">
@@ -61,6 +63,12 @@ export default async function SettingsPage() {
       <Card title={t("twoFactor.title")} index={4}>
         <TwoFactor enabled={twoFactorOn} backupLeft={backupLeft} />
       </Card>
+
+      {telegramConfigured() && (
+        <Card title={t("telegram.title")} index={4}>
+          <TelegramLink linked={telegramOn} />
+        </Card>
+      )}
 
       <Card title={t("sections.data")} index={4}>
         <ExportSection locked={!gateOpen} />

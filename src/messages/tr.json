@@ -465,7 +465,8 @@
       "invalidCode": "Kod yanlış veya daha önce kullanılmış",
       "alreadyEnabled": "İki adımlı giriş zaten açık",
       "notStarted": "Kurulumu yeniden başlatın",
-      "emailNotVerified": "Önce e-posta adresinizi doğrulayın"
+      "emailNotVerified": "Önce e-posta adresinizi doğrulayın",
+      "telegramOff": "Telegram henüz kurulmadı"
     },
     "profileCard": {
       "title": "Profil kartı",
@@ -515,6 +516,21 @@
       "copy": "Kopyala",
       "copied": "Kopyalandı",
       "saved": "Kaydettim"
+    },
+    "telegram": {
+      "title": "Telegram ile parola sıfırlama",
+      "intro": "Telegram botumuzu bağlayın. Parolanızı unutursanız bot size tek kullanımlık bir sıfırlama bağlantısı gönderir; e-postanıza erişemeseniz bile.",
+      "connect": "Telegram'ı bağla",
+      "askPassword": "Siz olduğunuzu doğrulamak için parolanızı girin.",
+      "password": "Parola",
+      "continue": "Devam",
+      "cancel": "İptal",
+      "openHint": "Botu açın ve Başlat'a (Start) basın. Sonra buraya dönüp kontrol düğmesine basın. Bağlantı 10 dakika geçerlidir.",
+      "open": "Telegram'ı aç",
+      "check": "Start'a bastım",
+      "connectedHint": "Telegram bağlandı. Bota /reset yazın veya giriş sayfasındaki “Parolamı unuttum” seçeneğini kullanın.",
+      "disconnect": "Bağlantıyı kes",
+      "off": "Bot henüz kurulmadı"
     }
   },
   "errorPage": {
@@ -1193,5 +1209,15 @@
       "body": "Kapio hesabınızın şifresi az önce değiştirildi ve diğer tüm cihazlardan çıkış yapıldı. Bunu siz yaptıysanız bir şey yapmanız gerekmez. Değilse şifrenizi hemen sıfırlayın ve iki adımlı girişi açın."
     },
     "footer": "Kapio · kişisel finans"
+  },
+  "telegram": {
+    "bot": {
+      "linked": "Tamam! Telegram hesabınıza bağlandı. Parolanızı unutursanız buraya /reset yazın.",
+      "resetLink": "Yeni parola belirleme bağlantısı (bir kez, 1 saat geçerli). Siz yapmadıysanız bu mesajı yok sayın:",
+      "notLinked": "Bu sohbet bir hesaba bağlı değil. Sitedeki Ayarlar'dan bağlayın.",
+      "help": "Parola sıfırlama bağlantıları gönderiyorum. Bağlantı almak için /reset yazın.",
+      "tooMany": "Çok fazla istek. Bir saat sonra tekrar deneyin.",
+      "badCode": "Kod yanlış veya süresi dolmuş. Bağlantıyı Ayarlar'dan yeniden başlatın."
+    }
   }
 }

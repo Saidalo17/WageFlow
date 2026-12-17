@@ -465,7 +465,8 @@
       "invalidCode": "Le code est incorrect ou déjà utilisé",
       "alreadyEnabled": "La connexion en deux étapes est déjà activée",
       "notStarted": "Recommencez la configuration",
-      "emailNotVerified": "Confirmez d'abord votre adresse e-mail"
+      "emailNotVerified": "Confirmez d'abord votre adresse e-mail",
+      "telegramOff": "Telegram n'est pas encore configuré"
     },
     "profileCard": {
       "title": "Carte de profil",
@@ -515,6 +516,21 @@
       "copy": "Copier",
       "copied": "Copié",
       "saved": "Je les ai enregistrés"
+    },
+    "telegram": {
+      "title": "Réinitialisation par Telegram",
+      "intro": "Connectez notre bot Telegram. Si vous oubliez votre mot de passe, le bot vous envoie un lien à usage unique, même sans accès à votre e-mail.",
+      "connect": "Connecter Telegram",
+      "askPassword": "Saisissez votre mot de passe pour confirmer que c'est bien vous.",
+      "password": "Mot de passe",
+      "continue": "Continuer",
+      "cancel": "Annuler",
+      "openHint": "Ouvrez le bot et appuyez sur Démarrer (Start). Revenez ici et appuyez sur le bouton de vérification. Le lien est valable 10 minutes.",
+      "open": "Ouvrir Telegram",
+      "check": "J'ai appuyé sur Start",
+      "connectedHint": "Telegram est connecté. Envoyez /reset au bot ou utilisez « Mot de passe oublié ? » sur la page de connexion.",
+      "disconnect": "Déconnecter",
+      "off": "Le bot n'est pas encore configuré"
     }
   },
   "errorPage": {
@@ -1193,5 +1209,15 @@
       "body": "Le mot de passe de votre compte Kapio vient d'être modifié et tous les autres appareils ont été déconnectés. Si c'était vous, il n'y a rien à faire. Sinon, réinitialisez votre mot de passe tout de suite et activez la connexion en deux étapes."
     },
     "footer": "Kapio · finances personnelles"
+  },
+  "telegram": {
+    "bot": {
+      "linked": "C'est fait ! Telegram est connecté à votre compte. Si vous oubliez votre mot de passe, envoyez /reset ici.",
+      "resetLink": "Lien pour définir un nouveau mot de passe (valable une fois, 1 heure). Si ce n'était pas vous, ignorez ce message :",
+      "notLinked": "Cette conversation n'est liée à aucun compte. Connectez-la dans les Paramètres du site.",
+      "help": "J'envoie des liens de réinitialisation du mot de passe. Envoyez /reset pour en recevoir un.",
+      "tooMany": "Trop de demandes. Réessayez dans une heure.",
+      "badCode": "Le code est incorrect ou expiré. Recommencez la connexion dans les Paramètres."
+    }
   }
 }

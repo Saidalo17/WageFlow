@@ -465,7 +465,8 @@
       "invalidCode": "El código es incorrecto o ya se usó",
       "alreadyEnabled": "El inicio de sesión en dos pasos ya está activado",
       "notStarted": "Empieza la configuración de nuevo",
-      "emailNotVerified": "Confirma primero tu dirección de correo"
+      "emailNotVerified": "Confirma primero tu dirección de correo",
+      "telegramOff": "Telegram aún no está configurado"
     },
     "profileCard": {
       "title": "Tarjeta de perfil",
@@ -515,6 +516,21 @@
       "copy": "Copiar",
       "copied": "Copiado",
       "saved": "Ya los guardé"
+    },
+    "telegram": {
+      "title": "Restablecer contraseña con Telegram",
+      "intro": "Conecta nuestro bot de Telegram. Si olvidas la contraseña, el bot te envía un enlace de un solo uso, aunque no tengas el correo a mano.",
+      "connect": "Conectar Telegram",
+      "askPassword": "Introduce tu contraseña para confirmar que eres tú.",
+      "password": "Contraseña",
+      "continue": "Continuar",
+      "cancel": "Cancelar",
+      "openHint": "Abre el bot y pulsa Iniciar (Start). Luego vuelve aquí y pulsa el botón de comprobar. El enlace dura 10 minutos.",
+      "open": "Abrir Telegram",
+      "check": "Ya pulsé Start",
+      "connectedHint": "Telegram está conectado. Envía /reset al bot o usa «¿Olvidaste la contraseña?» en la página de acceso.",
+      "disconnect": "Desconectar",
+      "off": "El bot aún no está configurado"
     }
   },
   "errorPage": {
@@ -1193,5 +1209,15 @@
       "body": "La contraseña de tu cuenta de Kapio se acaba de cambiar y se cerró la sesión en los demás dispositivos. Si fuiste tú, no tienes que hacer nada. Si no, restablece tu contraseña ahora y activa el inicio de sesión en dos pasos."
     },
     "footer": "Kapio · finanzas personales"
+  },
+  "telegram": {
+    "bot": {
+      "linked": "¡Listo! Telegram está conectado a tu cuenta. Si olvidas la contraseña, envía /reset aquí.",
+      "resetLink": "Enlace para crear una nueva contraseña (funciona una vez, durante 1 hora). Si no fuiste tú, ignora este mensaje:",
+      "notLinked": "Este chat no está conectado a ninguna cuenta. Conéctalo en Ajustes en el sitio web.",
+      "help": "Envío enlaces para restablecer la contraseña. Envía /reset para recibir uno.",
+      "tooMany": "Demasiadas solicitudes. Inténtalo de nuevo en una hora.",
+      "badCode": "El código es incorrecto o ha caducado. Empieza de nuevo la conexión en Ajustes."
+    }
   }
 }

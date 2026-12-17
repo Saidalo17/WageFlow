@@ -32,6 +32,8 @@ export const users = sqliteTable("users", {
   /** The last 30-second step that was accepted, so a code cannot be used twice. */
   totpLastStep: integer("totp_last_step"),
   totpBackup: text("totp_backup"),
+  /** The Telegram chat the password-reset bot writes to. Set only from a signed-in session (a one-time link code). */
+  telegramChatId: text("telegram_chat_id"),
   name: text("name"),
   currency: text("currency").notNull().default("USD"),
   locale: text("locale").notNull().default("en"),
@@ -334,7 +336,7 @@ export const emailTokens = sqliteTable(
     userId: text("user_id")
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
-    purpose: text("purpose", { enum: ["verify", "reset"] }).notNull(),
+    purpose: text("purpose", { enum: ["verify", "reset", "telegram"] }).notNull(),
     tokenHash: text("token_hash").notNull(),
     expiresAt: integer("expires_at").notNull(),
     usedAt: integer("used_at"),

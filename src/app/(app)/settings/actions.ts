@@ -11,6 +11,7 @@ import { budgets, categories, loginAttempts, transactions, users } from "@/lib/d
 import { RatesUnavailableError } from "@/lib/fx";
 import { switchUserCurrency } from "@/lib/services/currency-switch";
 import { clearFailures, isRateLimited, recordFailure } from "@/lib/rate-limit";
+import { botLink, createLinkToken, telegramConfigured, unlinkChat } from "@/lib/services/telegram";
 import { beginSetup, checkSecondFactor, confirmSetup, disableTwoFactor, isTwoFactorEnabled, pendingSecret } from "@/lib/services/two-factor";
 import { groupSecret, otpauthUri } from "@/lib/totp";
 import { emailGateOpen } from "@/lib/services/recovery";
@@ -263,6 +264,29 @@ export async function turnOffTwoFactor(input: unknown): Promise<ActionResult> {
   }
   await clearFailures(keys);
   await disableTwoFactor(user.id);
+  revalidatePath("/settings");
+  return { ok: true };
+}
+
+export type TelegramLinkResult = { ok: true; url: string } | { ok: false; error: string; fieldErrors?: Record<string, string> };
+
+/** Step one of linking the password-reset bot: needs the password, so a stolen session cannot attach somebody else's chat. */
+export async function startTelegramLink(input: unknown): Promise<TelegramLinkResult> {
+  const user = await getCurrentUser();
+  const { password } = (input ?? {}) as { password?: unknown };
+  if (typeof password !== "string" || password.length === 0 || password.length > 200) return { ok: false, error: "invalid", fieldErrors: { password: "required" } };
+  if (!telegramConfigured()) return { ok: false, error: "telegramOff" };
+
+  const check = await verifyPassword(user.id, password);
+  if (check === "limited") return { ok: false, error: "tooManyAttempts" };
+  if (check === "wrong") return { ok: false, error: "invalid", fieldErrors: { password: "wrongPassword" } };
+
+  return { ok: true, url: botLink(await createLinkToken(user.id)) };
+}
+
+export async function disconnectTelegram(): Promise<ActionResult> {
+  const user = await getCurrentUser();
+  await unlinkChat(user.id);
   revalidatePath("/settings");
   return { ok: true };
 }

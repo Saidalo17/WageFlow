@@ -465,7 +465,8 @@
       "invalidCode": "Der Code ist falsch oder wurde schon benutzt",
       "alreadyEnabled": "Die Zwei-Faktor-Anmeldung ist bereits aktiv",
       "notStarted": "Starte die Einrichtung neu",
-      "emailNotVerified": "Bestätige zuerst deine E-Mail-Adresse"
+      "emailNotVerified": "Bestätige zuerst deine E-Mail-Adresse",
+      "telegramOff": "Telegram ist noch nicht eingerichtet"
     },
     "profileCard": {
       "title": "Profilkarte",
@@ -515,6 +516,21 @@
       "copy": "Kopieren",
       "copied": "Kopiert",
       "saved": "Ich habe sie gespeichert"
+    },
+    "telegram": {
+      "title": "Passwort-Reset über Telegram",
+      "intro": "Verbinde unseren Telegram-Bot. Wenn du dein Passwort vergisst, sendet der Bot dir einen einmaligen Link zum Zurücksetzen, auch ohne E-Mail.",
+      "connect": "Telegram verbinden",
+      "askPassword": "Gib dein Passwort ein, um zu bestätigen, dass du es bist.",
+      "password": "Passwort",
+      "continue": "Weiter",
+      "cancel": "Abbrechen",
+      "openHint": "Öffne den Bot und tippe auf Start. Komm dann zurück und drücke die Prüfen-Taste. Der Link gilt 10 Minuten.",
+      "open": "Telegram öffnen",
+      "check": "Ich habe Start gedrückt",
+      "connectedHint": "Telegram ist verbunden. Sende dem Bot /reset oder nutze „Passwort vergessen?“ auf der Anmeldeseite.",
+      "disconnect": "Trennen",
+      "off": "Der Bot ist noch nicht eingerichtet"
     }
   },
   "errorPage": {
@@ -1193,5 +1209,15 @@
       "body": "Das Passwort deines Kapio-Kontos wurde gerade geändert und alle anderen Geräte wurden abgemeldet. Wenn du das warst, musst du nichts tun. Wenn nicht, setze dein Passwort sofort zurück und aktiviere die Zwei-Faktor-Anmeldung."
     },
     "footer": "Kapio · persönliche Finanzen"
+  },
+  "telegram": {
+    "bot": {
+      "linked": "Fertig! Telegram ist mit deinem Konto verbunden. Wenn du dein Passwort vergisst, sende hier /reset.",
+      "resetLink": "Link zum Festlegen eines neuen Passworts (einmalig, 1 Stunde gültig). Warst du das nicht, ignoriere diese Nachricht:",
+      "notLinked": "Dieser Chat ist mit keinem Konto verbunden. Verbinde ihn in den Einstellungen auf der Website.",
+      "help": "Ich sende Links zum Zurücksetzen des Passworts. Sende /reset, um einen zu erhalten.",
+      "tooMany": "Zu viele Anfragen. Versuche es in einer Stunde erneut.",
+      "badCode": "Der Code ist falsch oder abgelaufen. Starte die Verbindung in den Einstellungen neu."
+    }
   }
 }

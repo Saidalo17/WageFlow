@@ -9,7 +9,8 @@ const OPEN_PAGES = ["/forgot-password", "/reset-password", "/verify"];
 export default auth((req) => {
   const { pathname } = req.nextUrl;
   const isAuthPage = AUTH_PAGES.includes(pathname);
-  const signedIn = !!req.auth?.user;
+  // A cookie whose account is gone (or was signed out elsewhere) comes back without an id: that is a guest, not a loop
+  const signedIn = !!req.auth?.user?.id;
 
   if (!signedIn && !isAuthPage && !OPEN_PAGES.includes(pathname)) {
     return NextResponse.redirect(new URL("/login", req.nextUrl));
@@ -20,5 +21,5 @@ export default auth((req) => {
 });
 
 export const config = {
-  matcher: ["/((?!api/auth|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
+  matcher: ["/((?!api/auth|api/telegram|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
 };

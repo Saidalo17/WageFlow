@@ -465,7 +465,8 @@
       "invalidCode": "The code is wrong or already used",
       "alreadyEnabled": "Two-factor sign-in is already on",
       "notStarted": "Start the setup again",
-      "emailNotVerified": "Confirm your email address first"
+      "emailNotVerified": "Confirm your email address first",
+      "telegramOff": "Telegram is not set up yet"
     },
     "profileCard": {
       "title": "Profile card",
@@ -515,6 +516,21 @@
       "copy": "Copy",
       "copied": "Copied",
       "saved": "I saved them"
+    },
+    "telegram": {
+      "title": "Password reset in Telegram",
+      "intro": "Link our Telegram bot. If you forget your password, the bot sends you a one-time reset link, even when email is not at hand.",
+      "connect": "Connect Telegram",
+      "askPassword": "Enter your password to confirm that this is you.",
+      "password": "Password",
+      "continue": "Continue",
+      "cancel": "Cancel",
+      "openHint": "Open the bot and press Start. Then come back here and press the check button. The link works for 10 minutes.",
+      "open": "Open Telegram",
+      "check": "I pressed Start",
+      "connectedHint": "Telegram is connected. Send /reset to the bot or use \"Forgot password?\" on the sign-in page to get a reset link.",
+      "disconnect": "Disconnect",
+      "off": "The bot is not set up yet"
     }
   },
   "errorPage": {
@@ -1193,5 +1209,15 @@
       "body": "The password of your Kapio account was just changed and all other devices were signed out. If this was you, there is nothing to do. If not, reset your password now and turn on two-factor sign-in."
     },
     "footer": "Kapio · personal finance"
+  },
+  "telegram": {
+    "bot": {
+      "linked": "Done! Telegram is connected to your account. If you forget your password, send /reset here.",
+      "resetLink": "Link to set a new password (works once, for 1 hour). If it was not you, ignore this message:",
+      "notLinked": "This chat is not connected to an account. Connect it in Settings on the site.",
+      "help": "I send links to reset your password. Send /reset to get one.",
+      "tooMany": "Too many requests. Try again in an hour.",
+      "badCode": "The code is wrong or expired. Start the connection again in Settings."
+    }
   }
 }

@@ -50,8 +50,8 @@ export async function sendVerificationEmail(user: Recipient): Promise<boolean> {
 }
 
 /** "Reset your password" with a link that works for one hour. */
-export async function sendResetEmail(user: Recipient): Promise<boolean> {
-  const token = await createToken(user.id, "reset");
+export async function sendResetEmail(user: Recipient, readyToken?: string): Promise<boolean> {
+  const token = readyToken ?? (await createToken(user.id, "reset"));
   const mail = await renderEmail("reset", user.locale, `${appUrl()}/reset-password?token=${token}`);
   return sendMail({ to: user.email, ...mail });
 }

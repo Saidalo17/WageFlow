@@ -3,11 +3,12 @@ import { and, eq, gt, isNull } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { emailTokens } from "@/lib/db/schema";
 
-export type TokenPurpose = "verify" | "reset";
+export type TokenPurpose = "verify" | "reset" | "telegram";
 
 export const TOKEN_TTL_MS: Record<TokenPurpose, number> = {
   verify: 24 * 60 * 60 * 1000,
   reset: 60 * 60 * 1000,
+  telegram: 10 * 60 * 1000,
 };
 
 const hash = (token: string) => createHash("sha256").update(token).digest("hex");

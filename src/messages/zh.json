@@ -465,7 +465,8 @@
       "invalidCode": "验证码错误或已被使用",
       "alreadyEnabled": "两步验证已开启",
       "notStarted": "请重新开始设置",
-      "emailNotVerified": "请先确认你的邮箱地址"
+      "emailNotVerified": "请先确认你的邮箱地址",
+      "telegramOff": "Telegram 尚未设置"
     },
     "profileCard": {
       "title": "个人资料卡",
@@ -515,6 +516,21 @@
       "copy": "复制",
       "copied": "已复制",
       "saved": "我已保存"
+    },
+    "telegram": {
+      "title": "通过 Telegram 重置密码",
+      "intro": "绑定我们的 Telegram 机器人。忘记密码时，机器人会发给你一次性重置链接，即使无法使用邮箱。",
+      "connect": "绑定 Telegram",
+      "askPassword": "请输入密码以确认是你本人。",
+      "password": "密码",
+      "continue": "继续",
+      "cancel": "取消",
+      "openHint": "打开机器人并点击“开始”(Start)，然后回到这里点击检查按钮。链接 10 分钟内有效。",
+      "open": "打开 Telegram",
+      "check": "我已点击 Start",
+      "connectedHint": "Telegram 已绑定。向机器人发送 /reset，或在登录页点击“忘记密码？”获取重置链接。",
+      "disconnect": "解除绑定",
+      "off": "机器人尚未设置"
     }
   },
   "errorPage": {
@@ -1193,5 +1209,15 @@
       "body": "你的 Kapio 账户密码刚刚被更改,其他所有设备已退出登录。如果是你本人操作,无需任何处理。如果不是,请立即重置密码并开启两步验证。"
     },
     "footer": "Kapio · 个人理财"
+  },
+  "telegram": {
+    "bot": {
+      "linked": "完成！Telegram 已绑定到你的账户。忘记密码时，请在这里发送 /reset。",
+      "resetLink": "设置新密码的链接（仅可使用一次，1 小时有效）。如果不是你本人操作，请忽略此消息：",
+      "notLinked": "此聊天未绑定账户。请在网站的“设置”中绑定。",
+      "help": "我会发送重置密码的链接。发送 /reset 获取链接。",
+      "tooMany": "请求过多，请一小时后再试。",
+      "badCode": "验证码错误或已过期。请在“设置”中重新开始绑定。"
+    }
   }
 }

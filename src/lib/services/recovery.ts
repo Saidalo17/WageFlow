@@ -4,7 +4,8 @@ import { db } from "@/lib/db/client";
 import { loginAttempts, users } from "@/lib/db/schema";
 import { sendPasswordChangedEmail, sendResetEmail } from "@/lib/email";
 import { canSendMail } from "@/lib/mail";
-import { consumeToken, peekToken, revokeTokens } from "@/lib/services/email-tokens";
+import { consumeToken, createToken, peekToken, revokeTokens } from "@/lib/services/email-tokens";
+import { sendResetToChat } from "@/lib/services/telegram";
 import { containsEmailName, passwordSchema } from "@/lib/validators/auth";
 
 /**
@@ -12,11 +13,16 @@ import { containsEmailName, passwordSchema } from "@/lib/validators/auth";
  * or by the address they typed.
  */
 
-/** Sends a reset link if the address belongs to an account. The caller answers the same way either way. */
+/**
+ * Sends a reset link if the address belongs to an account: by email, and into the linked Telegram chat when there is
+ * one. Both carry the same one-time link. The caller answers the same way either way.
+ */
 export async function requestPasswordReset(email: string): Promise<boolean> {
   const [user] = await db.select({ id: users.id, email: users.email, locale: users.locale }).from(users).where(eq(users.email, email.toLowerCase()));
   if (!user) return false;
-  return sendResetEmail(user);
+  const token = await createToken(user.id, "reset");
+  const [byMail, byChat] = await Promise.all([canSendMail() ? sendResetEmail(user, token) : false, sendResetToChat(user, token)]);
+  return byMail || byChat;
 }
 
 export type ResetResult = { ok: true } | { ok: false; error: "invalidLink" | "password"; field?: string };

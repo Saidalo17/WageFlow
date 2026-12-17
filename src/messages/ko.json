@@ -465,7 +465,8 @@
       "invalidCode": "코드가 틀렸거나 이미 사용되었습니다",
       "alreadyEnabled": "2단계 로그인이 이미 켜져 있습니다",
       "notStarted": "설정을 다시 시작하세요",
-      "emailNotVerified": "먼저 이메일 주소를 확인하세요"
+      "emailNotVerified": "먼저 이메일 주소를 확인하세요",
+      "telegramOff": "Telegram이 아직 설정되지 않았습니다"
     },
     "profileCard": {
       "title": "프로필 카드",
@@ -515,6 +516,21 @@
       "copy": "복사",
       "copied": "복사됨",
       "saved": "저장했습니다"
+    },
+    "telegram": {
+      "title": "Telegram으로 비밀번호 재설정",
+      "intro": "Telegram 봇을 연결하세요. 비밀번호를 잊으면 이메일을 쓸 수 없어도 봇이 일회용 재설정 링크를 보내 줍니다.",
+      "connect": "Telegram 연결",
+      "askPassword": "본인 확인을 위해 비밀번호를 입력하세요.",
+      "password": "비밀번호",
+      "continue": "계속",
+      "cancel": "취소",
+      "openHint": "봇을 열고 시작(Start)을 누른 뒤 여기로 돌아와 확인 버튼을 누르세요. 링크는 10분간 유효합니다.",
+      "open": "Telegram 열기",
+      "check": "Start를 눌렀어요",
+      "connectedHint": "Telegram이 연결되었습니다. 봇에 /reset을 보내거나 로그인 페이지의 “비밀번호를 잊으셨나요?”를 사용하세요.",
+      "disconnect": "연결 해제",
+      "off": "봇이 아직 설정되지 않았습니다"
     }
   },
   "errorPage": {
@@ -1193,5 +1209,15 @@
       "body": "Kapio 계정의 비밀번호가 방금 변경되었고 다른 모든 기기는 로그아웃되었습니다. 본인이 한 것이라면 할 일이 없습니다. 아니라면 지금 바로 비밀번호를 재설정하고 2단계 로그인을 켜세요."
     },
     "footer": "Kapio · 개인 재무"
+  },
+  "telegram": {
+    "bot": {
+      "linked": "완료! Telegram이 계정에 연결되었습니다. 비밀번호를 잊으면 여기에 /reset을 보내세요.",
+      "resetLink": "새 비밀번호를 설정하는 링크입니다(한 번만, 1시간 유효). 본인이 아니라면 무시하세요:",
+      "notLinked": "이 채팅은 계정에 연결되어 있지 않습니다. 사이트의 설정에서 연결하세요.",
+      "help": "비밀번호 재설정 링크를 보내 드립니다. /reset을 보내세요.",
+      "tooMany": "요청이 너무 많습니다. 한 시간 뒤에 다시 시도하세요.",
+      "badCode": "코드가 틀렸거나 만료되었습니다. 설정에서 다시 연결하세요."
+    }
   }
 }

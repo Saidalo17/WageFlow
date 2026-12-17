@@ -9,6 +9,7 @@ import { sendVerificationEmail } from "@/lib/email";
 import { canSendMail } from "@/lib/mail";
 import { isRateLimited, recordFailure, type Limit } from "@/lib/rate-limit";
 import { completePasswordReset, confirmEmailAddress, isEmailVerified, requestPasswordReset } from "@/lib/services/recovery";
+import { telegramConfigured } from "@/lib/services/telegram";
 import { requireUser } from "@/lib/session";
 import { isAllowedEmailProvider, isSensibleEmail } from "@/lib/validators/auth";
 
@@ -33,7 +34,7 @@ export async function requestReset(input: unknown): Promise<RecoveryResult> {
   if (await isRateLimited(limits)) return { ok: false, error: "tooManyAttempts" };
   await recordFailure(limits); // every request counts, so the limit says nothing about the account either
 
-  if (isAllowedEmailProvider(email) && canSendMail()) {
+  if (isAllowedEmailProvider(email) && (canSendMail() || telegramConfigured())) {
     after(async () => {
       try {
         await requestPasswordReset(email);
