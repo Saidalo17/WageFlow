@@ -1,0 +1,7 @@
+sale/
+.test/
+.env*
+!.env.example
+tests/e2e
+test-results
+playwright-report
