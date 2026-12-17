@@ -1192,6 +1192,10 @@
       "open": "Telegram 봇 열기",
       "code": "일회용 코드",
       "submit": "새 비밀번호 설정"
+    },
+    "telegramBanner": {
+      "text": "비밀번호를 잊었을 때 복구할 수 있도록 Telegram을 연결하세요.",
+      "action": "연결"
     }
   },
   "email": {

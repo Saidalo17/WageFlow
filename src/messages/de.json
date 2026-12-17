@@ -1192,6 +1192,10 @@
       "open": "Telegram-Bot öffnen",
       "code": "Einmalcode",
       "submit": "Neues Passwort festlegen"
+    },
+    "telegramBanner": {
+      "text": "Verbinde Telegram, damit du dein Passwort wiederherstellen kannst, falls du es vergisst.",
+      "action": "Verbinden"
     }
   },
   "email": {

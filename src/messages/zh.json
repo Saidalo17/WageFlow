@@ -1192,6 +1192,10 @@
       "open": "打开 Telegram 机器人",
       "code": "一次性验证码",
       "submit": "设置新密码"
+    },
+    "telegramBanner": {
+      "text": "绑定 Telegram，忘记密码时才能恢复。",
+      "action": "绑定"
     }
   },
   "email": {

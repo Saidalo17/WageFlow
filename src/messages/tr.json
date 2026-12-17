@@ -1192,6 +1192,10 @@
       "open": "Telegram botunu aç",
       "code": "Tek kullanımlık kod",
       "submit": "Yeni parolayı belirle"
+    },
+    "telegramBanner": {
+      "text": "Parolanızı unutursanız kurtarabilmek için Telegram'ı bağlayın.",
+      "action": "Bağla"
     }
   },
   "email": {

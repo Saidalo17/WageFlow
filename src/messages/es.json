@@ -1192,6 +1192,10 @@
       "open": "Abrir el bot de Telegram",
       "code": "Código de un solo uso",
       "submit": "Establecer nueva contraseña"
+    },
+    "telegramBanner": {
+      "text": "Conecta Telegram para poder recuperar tu contraseña si la olvidas.",
+      "action": "Conectar"
     }
   },
   "email": {

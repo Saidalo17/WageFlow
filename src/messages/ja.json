@@ -1192,6 +1192,10 @@
       "open": "Telegram ボットを開く",
       "code": "ワンタイムコード",
       "submit": "新しいパスワードを設定"
+    },
+    "telegramBanner": {
+      "text": "パスワードを忘れたときに復旧できるよう、Telegram を連携してください。",
+      "action": "連携する"
     }
   },
   "email": {

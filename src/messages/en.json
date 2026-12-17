@@ -1192,6 +1192,10 @@
       "open": "Open the Telegram bot",
       "code": "One-time code",
       "submit": "Set new password"
+    },
+    "telegramBanner": {
+      "text": "Link Telegram so you can recover your password if you forget it.",
+      "action": "Link"
     }
   },
   "email": {

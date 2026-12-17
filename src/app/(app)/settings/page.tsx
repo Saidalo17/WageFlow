@@ -65,9 +65,11 @@ export default async function SettingsPage() {
       </Card>
 
       {telegramConfigured() && (
-        <Card title={t("telegram.title")} index={4}>
-          <TelegramLink linked={telegramOn} />
-        </Card>
+        <div id="telegram" className="scroll-mt-24">
+          <Card title={t("telegram.title")} index={4}>
+            <TelegramLink linked={telegramOn} />
+          </Card>
+        </div>
       )}
 
       <Card title={t("sections.data")} index={4}>

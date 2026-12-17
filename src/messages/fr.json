@@ -1192,6 +1192,10 @@
       "open": "Ouvrir le bot Telegram",
       "code": "Code à usage unique",
       "submit": "Définir le nouveau mot de passe"
+    },
+    "telegramBanner": {
+      "text": "Connectez Telegram pour pouvoir récupérer votre mot de passe en cas d'oubli.",
+      "action": "Connecter"
     }
   },
   "email": {
