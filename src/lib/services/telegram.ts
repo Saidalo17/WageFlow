@@ -90,7 +90,7 @@ export async function sendResetToChat(user: { id: string; locale: string | null 
 
 const HOUR_MS = 60 * 60 * 1000;
 
-type Update = { message?: { text?: unknown; chat?: { id?: unknown; type?: unknown } } };
+type Update = { message?: { text?: unknown; chat?: { id?: unknown; type?: unknown }; from?: { language_code?: unknown } } };
 
 /** One Telegram update from the webhook. Only private chats are served. */
 export async function handleUpdate(update: unknown): Promise<void> {
@@ -99,13 +99,16 @@ export async function handleUpdate(update: unknown): Promise<void> {
   const idValue = msg?.chat?.id;
   if (!text || (typeof idValue !== "number" && typeof idValue !== "string") || msg?.chat?.type !== "private") return;
   const chatId = String(idValue);
+  // A chat that is not linked has no profile language yet: use the one Telegram itself is set to ("pt-br" -> "pt")
+  const tgCode = typeof msg?.from?.language_code === "string" ? msg.from.language_code.toLowerCase().split("-")[0] : null;
+  const tgLocale = isLocale(tgCode) ? tgCode : null;
 
   const [command, arg] = text.split(/\s+/, 2);
   const cmd = command.toLowerCase().replace(/@\w+$/, "");
 
   if (cmd === "/start" && arg) {
     const linked = await linkChat(arg, chatId);
-    await sendTelegram(chatId, await botText(linked ? "linked" : "badCode", linked?.locale ?? null));
+    await sendTelegram(chatId, await botText(linked ? "linked" : "badCode", linked?.locale ?? tgLocale));
     return;
   }
 
@@ -113,7 +116,7 @@ export async function handleUpdate(update: unknown): Promise<void> {
 
   if (cmd === "/reset") {
     if (!user) {
-      await sendTelegram(chatId, await botText("notLinked", null));
+      await sendTelegram(chatId, await botText("notLinked", tgLocale));
       return;
     }
     const limits = [{ key: `tgreset:${chatId}`, max: 3, windowMs: HOUR_MS }];
@@ -132,7 +135,7 @@ export async function handleUpdate(update: unknown): Promise<void> {
   if (!cmd.startsWith("/") && /^\S+@\S+$/.test(text)) {
     const limits = [{ key: `tgcode:${chatId}`, max: 5, windowMs: HOUR_MS }];
     if (await isRateLimited(limits)) {
-      await sendTelegram(chatId, await botText("tooMany", user?.locale ?? null));
+      await sendTelegram(chatId, await botText("tooMany", user?.locale ?? tgLocale));
       return;
     }
     await recordFailure(limits);
@@ -140,10 +143,10 @@ export async function handleUpdate(update: unknown): Promise<void> {
     if (target && target.chat === chatId) {
       await sendTelegram(chatId, await botText("code", target.locale, await createCode(target.id)));
     } else {
-      await sendTelegram(chatId, await botText("codeAsked", user?.locale ?? null));
+      await sendTelegram(chatId, await botText("codeAsked", user?.locale ?? tgLocale));
     }
     return;
   }
 
-  await sendTelegram(chatId, await botText("help", user?.locale ?? null));
+  await sendTelegram(chatId, await botText("help", user?.locale ?? tgLocale));
 }

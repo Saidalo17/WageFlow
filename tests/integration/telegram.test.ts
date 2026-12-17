@@ -11,7 +11,8 @@ import { createTestUser } from "../helpers/db";
 
 let chatCounter = 5_000_000;
 const newChat = () => String(++chatCounter);
-const say = (chatId: string, text: string, type = "private") => handleUpdate({ message: { text, chat: { id: Number(chatId), type } } });
+const say = (chatId: string, text: string, type = "private", lang?: string) =>
+  handleUpdate({ message: { text, chat: { id: Number(chatId), type }, from: { language_code: lang } } });
 const lastTo = (chatId: string) => telegramOutbox.filter((m) => m.chatId === chatId).at(-1)?.text ?? "";
 const tokenIn = (text: string) => /token=([A-Za-z0-9_-]+)/.exec(text)?.[1] ?? "";
 const chatOf = async (id: string) => (await db.select({ c: users.telegramChatId }).from(users).where(eq(users.id, id)))[0]?.c ?? null;
@@ -73,6 +74,21 @@ describe("linking a chat", () => {
     telegramOutbox.length = 0;
     await say(chat, "/reset");
     expect(lastTo(chat)).toMatch(/not connected/i);
+  });
+});
+
+describe("bot language", () => {
+  it("answers an unlinked chat in the Telegram language, a linked one in the profile language", async () => {
+    const chat = newChat();
+    await say(chat, "hello", "private", "ru-RU");
+    expect(lastTo(chat)).toMatch(/Отправьте/);
+    await say(chat, "hello", "private", "xx");
+    expect(lastTo(chat)).toMatch(/Send me/);
+
+    const u = await createTestUser("tg");
+    await db.update(users).set({ locale: "de" }).where(eq(users.id, u.id));
+    await say(chat, `/start ${await createLinkToken(u.id)}`, "private", "ru");
+    expect(lastTo(chat)).toMatch(/Fertig/);
   });
 });
 
