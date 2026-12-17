@@ -1183,7 +1183,15 @@
       "invalidLink": "Bağlantı yanlış, süresi dolmuş veya daha önce kullanılmış",
       "mailOff": "Bu sunucuda e-posta ayarlanmamış",
       "mailFailed": "E-posta gönderilemedi. Daha sonra tekrar deneyin",
-      "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin"
+      "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin",
+      "invalidCode": "Kullanıcı adı veya kod yanlış ya da süresi dolmuş"
+    },
+    "telegram": {
+      "title": "Telegram ile erişimi kurtarma",
+      "steps": "1. Botu açın ve ona kullanıcı adınızı (e-posta) gönderin. 2. Bot, hesabınıza bağlı Telegram'a tek kullanımlık bir kod gönderir. 3. Aşağıya kullanıcı adını, kodu ve yeni parolayı girin. Kod 10 dakika geçerlidir.",
+      "open": "Telegram botunu aç",
+      "code": "Tek kullanımlık kod",
+      "submit": "Yeni parolayı belirle"
     }
   },
   "email": {
@@ -1215,9 +1223,11 @@
       "linked": "Tamam! Telegram hesabınıza bağlandı. Parolanızı unutursanız buraya /reset yazın.",
       "resetLink": "Yeni parola belirleme bağlantısı (bir kez, 1 saat geçerli). Siz yapmadıysanız bu mesajı yok sayın:",
       "notLinked": "Bu sohbet bir hesaba bağlı değil. Sitedeki Ayarlar'dan bağlayın.",
-      "help": "Parola sıfırlama bağlantıları gönderiyorum. Bağlantı almak için /reset yazın.",
+      "help": "Bana kullanıcı adınızı (e-posta) gönderin, parola sıfırlama için tek kullanımlık bir kod göndereyim.",
       "tooMany": "Çok fazla istek. Bir saat sonra tekrar deneyin.",
-      "badCode": "Kod yanlış veya süresi dolmuş. Bağlantıyı Ayarlar'dan yeniden başlatın."
+      "badCode": "Kod yanlış veya süresi dolmuş. Bağlantıyı Ayarlar'dan yeniden başlatın.",
+      "code": "Parolanızı sıfırlamak için tek kullanımlık kod (10 dakika geçerli). Kimseyle paylaşmayın:",
+      "codeAsked": "Bu kullanıcı adı varsa ve bu sohbete bağlıysa, buraya bir kod gönderildi."
     }
   }
 }

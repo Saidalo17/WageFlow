@@ -1183,7 +1183,15 @@
       "invalidLink": "El enlace es incorrecto, ha caducado o ya se usó",
       "mailOff": "El correo no está configurado en este servidor",
       "mailFailed": "No se pudo enviar el correo. Inténtalo más tarde",
-      "generic": "Algo salió mal. Inténtalo de nuevo"
+      "generic": "Algo salió mal. Inténtalo de nuevo",
+      "invalidCode": "El usuario o el código es incorrecto o ha caducado"
+    },
+    "telegram": {
+      "title": "Recuperar el acceso con Telegram",
+      "steps": "1. Abre el bot y envíale tu usuario (correo). 2. El bot envía un código de un solo uso al Telegram vinculado a tu cuenta. 3. Introduce abajo el usuario, el código y una nueva contraseña. El código dura 10 minutos.",
+      "open": "Abrir el bot de Telegram",
+      "code": "Código de un solo uso",
+      "submit": "Establecer nueva contraseña"
     }
   },
   "email": {
@@ -1215,9 +1223,11 @@
       "linked": "¡Listo! Telegram está conectado a tu cuenta. Si olvidas la contraseña, envía /reset aquí.",
       "resetLink": "Enlace para crear una nueva contraseña (funciona una vez, durante 1 hora). Si no fuiste tú, ignora este mensaje:",
       "notLinked": "Este chat no está conectado a ninguna cuenta. Conéctalo en Ajustes en el sitio web.",
-      "help": "Envío enlaces para restablecer la contraseña. Envía /reset para recibir uno.",
+      "help": "Envíame tu usuario (correo) y te enviaré un código de un solo uso para restablecer la contraseña.",
       "tooMany": "Demasiadas solicitudes. Inténtalo de nuevo en una hora.",
-      "badCode": "El código es incorrecto o ha caducado. Empieza de nuevo la conexión en Ajustes."
+      "badCode": "El código es incorrecto o ha caducado. Empieza de nuevo la conexión en Ajustes.",
+      "code": "Código de un solo uso para restablecer tu contraseña (válido 10 minutos). No lo compartas con nadie:",
+      "codeAsked": "Si este usuario existe y está vinculado a este chat, se ha enviado un código aquí."
     }
   }
 }

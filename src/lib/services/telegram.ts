@@ -5,7 +5,7 @@ import { users } from "@/lib/db/schema";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { appUrl } from "@/lib/mail";
 import { isRateLimited, recordFailure } from "@/lib/rate-limit";
-import { consumeToken, createToken } from "@/lib/services/email-tokens";
+import { consumeToken, createCode, createToken } from "@/lib/services/email-tokens";
 
 /**
  * The Telegram bot: links a chat to an account (from a signed-in session) and sends password-reset links to that chat.
@@ -44,7 +44,7 @@ export async function sendTelegram(chatId: string, text: string): Promise<boolea
   }
 }
 
-type BotKind = "linked" | "resetLink" | "notLinked" | "help" | "tooMany" | "badCode";
+type BotKind = "linked" | "resetLink" | "notLinked" | "help" | "tooMany" | "badCode" | "code" | "codeAsked";
 
 /** Bot texts live in the same message files as the app, in the user's own language. */
 export async function botText(kind: BotKind, locale: string | null, link?: string): Promise<string> {
@@ -124,6 +124,24 @@ export async function handleUpdate(update: unknown): Promise<void> {
     await recordFailure(limits);
     const token = await createToken(user.id, "reset");
     await sendResetToChat(user, token);
+    return;
+  }
+
+  // A login (email) in a message asks for a code. Only the chat linked to that very account gets one; anyone else
+  // gets the same neutral answer, so the bot never says whether a login exists.
+  if (!cmd.startsWith("/") && /^\S+@\S+$/.test(text)) {
+    const limits = [{ key: `tgcode:${chatId}`, max: 5, windowMs: HOUR_MS }];
+    if (await isRateLimited(limits)) {
+      await sendTelegram(chatId, await botText("tooMany", user?.locale ?? null));
+      return;
+    }
+    await recordFailure(limits);
+    const [target] = await db.select({ id: users.id, locale: users.locale, chat: users.telegramChatId }).from(users).where(eq(users.email, text.toLowerCase()));
+    if (target && target.chat === chatId) {
+      await sendTelegram(chatId, await botText("code", target.locale, await createCode(target.id)));
+    } else {
+      await sendTelegram(chatId, await botText("codeAsked", user?.locale ?? null));
+    }
     return;
   }
 
