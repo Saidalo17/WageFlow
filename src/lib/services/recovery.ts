@@ -4,7 +4,7 @@ import { db } from "@/lib/db/client";
 import { loginAttempts, users } from "@/lib/db/schema";
 import { sendPasswordChangedEmail, sendResetEmail } from "@/lib/email";
 import { canSendMail } from "@/lib/mail";
-import { checkCode, consumeToken, createToken, peekToken, revokeTokens } from "@/lib/services/email-tokens";
+import { consumeToken, createToken, peekToken, revokeTokens } from "@/lib/services/email-tokens";
 import { sendResetToChat } from "@/lib/services/telegram";
 import { containsEmailName, passwordSchema } from "@/lib/validators/auth";
 
@@ -57,27 +57,6 @@ export async function completePasswordReset(token: unknown, newPassword: unknown
   // someone locked out by wrong guesses can sign in again with the new password
   await db.delete(loginAttempts).where(or(eq(loginAttempts.key, `email:${user.email}`), like(loginAttempts.key, `pair:${user.email}|%`)));
   await sendPasswordChangedEmail(user);
-  return { ok: true };
-}
-
-export type CodeResetResult = { ok: true } | { ok: false; error: "invalidCode" | "password"; field?: string };
-
-/**
- * Sets a new password from the one-time code the bot sent to the account's linked chat. A wrong login and a wrong
- * code look the same. The code is spent only when the password was accepted, so a weak password can be retried.
- */
-export async function resetWithCode(email: unknown, code: unknown, newPassword: unknown): Promise<CodeResetResult> {
-  const login = typeof email === "string" ? email.trim().toLowerCase() : "";
-  const [user] = login ? await db.select({ id: users.id }).from(users).where(eq(users.email, login)) : [];
-  if (!user || !(await checkCode(user.id, code))) return { ok: false, error: "invalidCode" };
-
-  const token = await createToken(user.id, "reset");
-  const result = await completePasswordReset(token, newPassword);
-  if (!result.ok) {
-    await revokeTokens(user.id, "reset");
-    return { ok: false, error: "password", field: result.field };
-  }
-  await revokeTokens(user.id, "code");
   return { ok: true };
 }
 

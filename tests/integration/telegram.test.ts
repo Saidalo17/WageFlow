@@ -4,8 +4,8 @@ import { POST } from "@/app/api/telegram/route";
 import { db } from "@/lib/db/client";
 import { users } from "@/lib/db/schema";
 import { outbox } from "@/lib/mail";
-import { checkCode, consumeToken, createToken } from "@/lib/services/email-tokens";
-import { requestPasswordReset, resetWithCode } from "@/lib/services/recovery";
+import { consumeToken, createToken } from "@/lib/services/email-tokens";
+import { requestPasswordReset } from "@/lib/services/recovery";
 import { createLinkToken, handleUpdate, linkChat, telegramOutbox, unlinkChat } from "@/lib/services/telegram";
 import { createTestUser } from "../helpers/db";
 
@@ -130,9 +130,7 @@ describe("/reset in the bot", () => {
   });
 });
 
-const codeIn = (text: string) => /\b(\d{8})\b/.exec(text)?.[1] ?? "";
-
-describe("recovery by login and one-time code", () => {
+describe("recovery by login in the bot", () => {
   async function linked() {
     const u = await createTestUser("tg");
     const [row] = await db.select({ email: users.email }).from(users).where(eq(users.id, u.id));
@@ -142,55 +140,33 @@ describe("recovery by login and one-time code", () => {
     return { id: u.id, email: row.email, chat };
   }
 
-  it("sends a code to the linked chat and lets it set a new password once", async () => {
+  it("sends a reset link to the linked chat, and it works once", async () => {
     const u = await linked();
     await say(u.chat, u.email);
-    const code = codeIn(lastTo(u.chat));
-    expect(code).toHaveLength(8);
-    expect(await resetWithCode(u.email, code, "Brand-new-pass-77")).toEqual({ ok: true });
-    expect(await resetWithCode(u.email, code, "Another-pass-88")).toMatchObject({ ok: false, error: "invalidCode" });
+    const token = tokenIn(lastTo(u.chat));
+    expect(token).not.toBe("");
+    expect(await consumeToken(token, "reset")).toBe(u.id);
+    expect(await consumeToken(token, "reset")).toBeNull();
   });
 
-  it("answers a stranger's chat, an unknown login and another account's login the same way, with no code", async () => {
+  it("answers a stranger's chat, an unknown login and a login of another account the same way, with no link", async () => {
     const u = await linked();
     const stranger = newChat();
     await say(stranger, u.email);
     const first = lastTo(stranger);
     await say(stranger, "nobody-here@gmail.com");
     expect(lastTo(stranger)).toBe(first);
-    expect(codeIn(first)).toBe("");
-    expect(await checkCode(u.id, "00000000")).toBe(false);
-  });
-
-  it("does not take a wrong code or another login's code, and a weak password keeps the code alive", async () => {
-    const u = await linked();
+    expect(tokenIn(first)).toBe("");
     const other = await linked();
-    await say(u.chat, u.email);
-    const code = codeIn(lastTo(u.chat));
-    expect(await resetWithCode(u.email, code === "12345678" ? "87654321" : "12345678", "Brand-new-pass-77")).toMatchObject({ error: "invalidCode" });
-    expect(await resetWithCode(other.email, code, "Brand-new-pass-77")).toMatchObject({ error: "invalidCode" });
-    expect(await resetWithCode(u.email, code, "short")).toMatchObject({ ok: false, error: "password" });
-    expect(await resetWithCode(u.email, code, "Brand-new-pass-77")).toEqual({ ok: true });
+    await say(u.chat, other.email);
+    expect(tokenIn(lastTo(u.chat))).toBe("");
   });
 
-  it("limits code requests to 5 an hour per chat and a new code replaces the old one", async () => {
+  it("limits login requests to 5 an hour per chat", async () => {
     const u = await linked();
-    await say(u.chat, u.email);
-    const first = codeIn(lastTo(u.chat));
-    await say(u.chat, u.email);
-    const second = codeIn(lastTo(u.chat));
-    expect(await checkCode(u.id, first === second ? "x" : first)).toBe(false);
-    expect(await checkCode(u.id, second)).toBe(true);
-    for (let i = 0; i < 3; i++) await say(u.chat, u.email);
+    for (let i = 0; i < 5; i++) await say(u.chat, u.email);
     await say(u.chat, u.email);
     expect(lastTo(u.chat)).toMatch(/too many/i);
-  });
-
-  it("does not accept an expired code", async () => {
-    const u = await linked();
-    const { createCode } = await import("@/lib/services/email-tokens");
-    const code = await createCode(u.id, Date.now() - 11 * 60 * 1000);
-    expect(await checkCode(u.id, code)).toBe(false);
   });
 });
 

@@ -1183,15 +1183,12 @@
       "invalidLink": "Le lien est incorrect, expiré ou déjà utilisé",
       "mailOff": "L'e-mail n'est pas configuré sur ce serveur",
       "mailFailed": "L'e-mail n'a pas pu être envoyé. Réessayez plus tard",
-      "generic": "Une erreur s'est produite. Veuillez réessayer",
-      "invalidCode": "L'identifiant ou le code est incorrect ou expiré"
+      "generic": "Une erreur s'est produite. Veuillez réessayer"
     },
     "telegram": {
       "title": "Récupérer l'accès avec Telegram",
-      "steps": "1. Ouvrez le bot et envoyez-lui votre identifiant (e-mail). 2. Le bot envoie un code à usage unique sur le Telegram lié à votre compte. 3. Saisissez ci-dessous l'identifiant, le code et un nouveau mot de passe. Le code est valable 10 minutes.",
-      "open": "Ouvrir le bot Telegram",
-      "code": "Code à usage unique",
-      "submit": "Définir le nouveau mot de passe"
+      "steps": "1. Ouvrez le bot et envoyez-lui votre identifiant (e-mail). 2. Le bot envoie un lien à usage unique sur le Telegram lié à votre compte. 3. Ouvrez le lien et définissez un nouveau mot de passe. Le lien fonctionne une fois, pendant 1 heure.",
+      "open": "Ouvrir le bot Telegram"
     },
     "telegramBanner": {
       "text": "Connectez Telegram pour pouvoir récupérer votre mot de passe en cas d'oubli.",
@@ -1227,11 +1224,10 @@
       "linked": "C'est fait ! Telegram est connecté à votre compte. Si vous oubliez votre mot de passe, envoyez /reset ici.",
       "resetLink": "Lien pour définir un nouveau mot de passe (valable une fois, 1 heure). Si ce n'était pas vous, ignorez ce message :",
       "notLinked": "Cette conversation n'est liée à aucun compte. Connectez-la dans les Paramètres du site.",
-      "help": "Envoyez-moi votre identifiant (e-mail) et je vous enverrai un code à usage unique pour réinitialiser le mot de passe.",
+      "help": "Envoyez-moi votre identifiant (e-mail) et je vous enverrai un lien à usage unique pour réinitialiser le mot de passe.",
       "tooMany": "Trop de demandes. Réessayez dans une heure.",
       "badCode": "Le code est incorrect ou expiré. Recommencez la connexion dans les Paramètres.",
-      "code": "Code à usage unique pour réinitialiser votre mot de passe (valable 10 minutes). Ne le communiquez à personne :",
-      "codeAsked": "Si cet identifiant existe et est lié à cette conversation, un code a été envoyé ici."
+      "linkAsked": "Si cet identifiant existe et est lié à cette conversation, un lien a été envoyé ici."
     }
   }
 }

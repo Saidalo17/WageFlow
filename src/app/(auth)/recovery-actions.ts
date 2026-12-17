@@ -8,7 +8,7 @@ import { users } from "@/lib/db/schema";
 import { sendVerificationEmail } from "@/lib/email";
 import { canSendMail } from "@/lib/mail";
 import { isRateLimited, recordFailure, type Limit } from "@/lib/rate-limit";
-import { completePasswordReset, confirmEmailAddress, isEmailVerified, requestPasswordReset, resetWithCode } from "@/lib/services/recovery";
+import { completePasswordReset, confirmEmailAddress, isEmailVerified, requestPasswordReset } from "@/lib/services/recovery";
 import { telegramConfigured } from "@/lib/services/telegram";
 import { requireUser } from "@/lib/session";
 import { isAllowedEmailProvider, isSensibleEmail } from "@/lib/validators/auth";
@@ -56,20 +56,6 @@ export async function resetPassword(input: unknown): Promise<RecoveryResult> {
 
   const result = await completePasswordReset(token, password);
   if (result.ok) return { ok: true };
-  return { ok: false, error: result.error, field: result.field };
-}
-
-/** Sets the new password from the code the Telegram bot sent. Wrong guesses are limited per login and per address. */
-export async function resetPasswordWithCode(input: unknown): Promise<RecoveryResult> {
-  const { email, code, password } = (input ?? {}) as { email?: unknown; code?: unknown; password?: unknown };
-  const login = typeof email === "string" ? email.trim().toLowerCase().slice(0, 254) : "";
-  const ip = await clientIp();
-  const limits: Limit[] = [{ key: `codedo:email:${login}`, max: 5, windowMs: HOUR_MS }, ...(ip ? [{ key: `codedo:ip:${ip}`, max: 20, windowMs: HOUR_MS }] : [])];
-  if (await isRateLimited(limits)) return { ok: false, error: "tooManyAttempts" };
-
-  const result = await resetWithCode(login, code, password);
-  if (result.ok) return { ok: true };
-  if (result.error === "invalidCode") await recordFailure(limits);
   return { ok: false, error: result.error, field: result.field };
 }
 

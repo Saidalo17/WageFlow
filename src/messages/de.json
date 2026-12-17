@@ -1183,15 +1183,12 @@
       "invalidLink": "Der Link ist falsch, abgelaufen oder bereits benutzt",
       "mailOff": "E-Mail ist auf diesem Server nicht eingerichtet",
       "mailFailed": "Die E-Mail konnte nicht gesendet werden. Versuche es später erneut",
-      "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut",
-      "invalidCode": "Login oder Code ist falsch oder abgelaufen"
+      "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut"
     },
     "telegram": {
       "title": "Zugang über Telegram wiederherstellen",
-      "steps": "1. Öffne den Bot und sende ihm deinen Login (E-Mail). 2. Der Bot schickt einen Einmalcode an das mit deinem Konto verbundene Telegram. 3. Gib unten Login, Code und ein neues Passwort ein. Der Code gilt 10 Minuten.",
-      "open": "Telegram-Bot öffnen",
-      "code": "Einmalcode",
-      "submit": "Neues Passwort festlegen"
+      "steps": "1. Öffne den Bot und sende ihm deinen Login (E-Mail). 2. Der Bot schickt einen Einmal-Link an das mit deinem Konto verbundene Telegram. 3. Öffne den Link und lege ein neues Passwort fest. Der Link gilt einmal, 1 Stunde.",
+      "open": "Telegram-Bot öffnen"
     },
     "telegramBanner": {
       "text": "Verbinde Telegram, damit du dein Passwort wiederherstellen kannst, falls du es vergisst.",
@@ -1227,11 +1224,10 @@
       "linked": "Fertig! Telegram ist mit deinem Konto verbunden. Wenn du dein Passwort vergisst, sende hier /reset.",
       "resetLink": "Link zum Festlegen eines neuen Passworts (einmalig, 1 Stunde gültig). Warst du das nicht, ignoriere diese Nachricht:",
       "notLinked": "Dieser Chat ist mit keinem Konto verbunden. Verbinde ihn in den Einstellungen auf der Website.",
-      "help": "Sende mir deinen Login (E-Mail), dann schicke ich dir einen Einmalcode zum Zurücksetzen des Passworts.",
+      "help": "Sende mir deinen Login (E-Mail), dann schicke ich dir einen Einmal-Link zum Zurücksetzen des Passworts.",
       "tooMany": "Zu viele Anfragen. Versuche es in einer Stunde erneut.",
       "badCode": "Der Code ist falsch oder abgelaufen. Starte die Verbindung in den Einstellungen neu.",
-      "code": "Einmalcode zum Zurücksetzen deines Passworts (10 Minuten gültig). Gib ihn niemandem weiter:",
-      "codeAsked": "Wenn dieser Login existiert und mit diesem Chat verbunden ist, wurde hier ein Code gesendet."
+      "linkAsked": "Wenn dieser Login existiert und mit diesem Chat verbunden ist, wurde hier ein Link gesendet."
     }
   }
 }
